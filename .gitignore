@@ -1,0 +1,27 @@
+# secrets and local config — never commit
+.env
+**/.env
+!.env.example
+!**/.env.example
+
+# databases and uploaded files (patient / doctor data)
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+
+# build output and dependencies
+backend/venv/
+frontend/node_modules/
+frontend/dist/
+**/__pycache__/
+*.pyc
+
+# editor / OS / tooling
+.DS_Store
+.claude/
+.vscode/
+*.log
+
+# third-party sample report (not ours to redistribute)
+test_images/sample_cbc_report.jpg

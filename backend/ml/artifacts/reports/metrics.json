@@ -1,0 +1,701 @@
+{
+  "warning": "Research prototype, not a diagnosis or a clinically validated screening tool. Training labels were derived from laboratory rules rather than independently confirmed diagnoses. Normal means the dataset's rule-based comparison class; it does not establish health or exclude anemia. Model probabilities are uncalibrated scores, not clinical confidence. A qualified clinician must review findings and arrange appropriate confirmatory testing.",
+  "target_accuracy": 0.999,
+  "clinical_validation": false,
+  "limitations": [
+    "Source notebook derives labels from HbA2, HbF and hemoglobin. Internal results measure agreement with those rules, not diagnostic accuracy.",
+    "Label provenance and diagnostic confirmation in the external cohort are not independently verified.",
+    "Patient IDs and source-site IDs are absent from training data. CBC-profile grouping blocks exact repeats, not all repeated-patient or site leakage.",
+    "Bangladesh contains no Normal controls; specificity cannot be estimated.",
+    "Bangladesh lacks HbA2, so the full model has no matching external evaluation.",
+    "Pre-transfusion hemoglobin may differ from measurements at initial screening.",
+    "Sex is excluded as a predictor because training sex-code semantics are undocumented.",
+    "Implausible measurements are set to missing inside each training pipeline; bounds detect gross errors and are not clinical reference ranges.",
+    "Missingness may encode source or labeling practices.",
+    "No image, family-history or iron-deficiency diagnosis data were supplied.",
+    "Intervals assume independent observations; unknown repeated patients may violate this assumption.",
+    "Do not tune or repeatedly select models using this test set or external cohort."
+  ],
+  "data_audit": {
+    "rows": 980,
+    "class_counts": {
+      "Normal": 610,
+      "Minor": 313,
+      "Intermedia": 37,
+      "Major": 20
+    },
+    "missing_or_unparseable": {
+      "age": 0,
+      "mcv": 17,
+      "mch": 34,
+      "hemoglobin": 17,
+      "hba2": 1,
+      "hbf": 553
+    },
+    "invalid_values_set_missing": {
+      "age": 1,
+      "mcv": 10,
+      "mch": 4,
+      "hemoglobin": 0,
+      "hba2": 0,
+      "hbf": 0
+    },
+    "repeated_cbc_profiles": 6,
+    "missing_hbf_by_label": {
+      "false": {
+        "Intermedia": 37,
+        "Major": 11,
+        "Minor": 228,
+        "Normal": 151
+      },
+      "true": {
+        "Intermedia": 0,
+        "Major": 9,
+        "Minor": 85,
+        "Normal": 459
+      }
+    }
+  },
+  "training_sha256": "b3bc34f975aaf73460845d6793ef8d93ec50299fb9fb01f52a201ea648a2d060",
+  "versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.0"
+  },
+  "split": {
+    "seed": 42,
+    "method": "First fold of 5-fold stratified CBC-profile-group split",
+    "train_n": 784,
+    "test_n": 196,
+    "train_class_counts": {
+      "Normal": 488,
+      "Minor": 251,
+      "Intermedia": 29,
+      "Major": 16
+    },
+    "test_class_counts": {
+      "Normal": 122,
+      "Minor": 62,
+      "Intermedia": 8,
+      "Major": 4
+    },
+    "inner_cv_folds": 4,
+    "model_selection_metric": "balanced_accuracy",
+    "identical_test_rows_for_both_variants": true
+  },
+  "models": {
+    "full": {
+      "features": [
+        "age",
+        "mcv",
+        "mch",
+        "hemoglobin",
+        "hba2",
+        "hbf"
+      ],
+      "selected_estimator": "RandomForestClassifier",
+      "selected_parameters": {
+        "classifier": "RandomForestClassifier(class_weight='balanced', n_estimators=200, n_jobs=1,\n                       random_state=42)",
+        "classifier__max_depth": "6",
+        "classifier__min_samples_leaf": "1"
+      },
+      "selection_cv_balanced_accuracy": 0.921875,
+      "selection_cv_score_is_not_unbiased_final_performance": true,
+      "internal_test": {
+        "n": 196,
+        "accuracy": 0.9948979591836735,
+        "accuracy_95pct_ci": [
+          0.9719025653049552,
+          0.9998708358526911
+        ],
+        "balanced_accuracy_present_classes": 0.9375,
+        "macro_f1_present_classes": 0.9495798319327732,
+        "thalassemia_sensitivity": 1.0,
+        "normal_specificity": 1.0,
+        "class_order": [
+          "Normal",
+          "Minor",
+          "Intermedia",
+          "Major"
+        ],
+        "absent_true_classes": [],
+        "classification_report": {
+          "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 122.0
+          },
+          "Minor": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 62.0
+          },
+          "Intermedia": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Major": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+          },
+          "accuracy": 0.9948979591836735,
+          "macro avg": {
+            "precision": 0.9722222222222222,
+            "recall": 0.9375,
+            "f1-score": 0.9495798319327732,
+            "support": 196.0
+          },
+          "weighted avg": {
+            "precision": 0.9954648526077098,
+            "recall": 0.9948979591836735,
+            "f1-score": 0.9946835877208026,
+            "support": 196.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            122,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            62,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      "majority_baseline": {
+        "n": 196,
+        "accuracy": 0.6224489795918368,
+        "accuracy_95pct_ci": [
+          0.550589139304742,
+          0.6905442423248445
+        ],
+        "balanced_accuracy_present_classes": 0.25,
+        "macro_f1_present_classes": 0.1918238993710692,
+        "thalassemia_sensitivity": 0.0,
+        "normal_specificity": 1.0,
+        "class_order": [
+          "Normal",
+          "Minor",
+          "Intermedia",
+          "Major"
+        ],
+        "absent_true_classes": [],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.6224489795918368,
+            "recall": 1.0,
+            "f1-score": 0.7672955974842768,
+            "support": 122.0
+          },
+          "Minor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 62.0
+          },
+          "Intermedia": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "Major": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "accuracy": 0.6224489795918368,
+          "macro avg": {
+            "precision": 0.1556122448979592,
+            "recall": 0.25,
+            "f1-score": 0.1918238993710692,
+            "support": 196.0
+          },
+          "weighted avg": {
+            "precision": 0.38744273219491876,
+            "recall": 0.6224489795918368,
+            "f1-score": 0.47760236169939674,
+            "support": 196.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            122,
+            0,
+            0,
+            0
+          ],
+          [
+            62,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "internal_gender_code_audit": {
+        "0": {
+          "n": 124,
+          "accuracy": 1.0,
+          "accuracy_95pct_ci": [
+            0.970689118910225,
+            1.0
+          ],
+          "thalassemia_sensitivity": 1.0,
+          "normal_specificity": 1.0,
+          "per_class_recall": {
+            "Normal": 1.0,
+            "Minor": 1.0,
+            "Intermedia": 1.0
+          },
+          "small_group_warning": false
+        },
+        "1": {
+          "n": 72,
+          "accuracy": 0.9861111111111112,
+          "accuracy_95pct_ci": [
+            0.9250286891460808,
+            0.9996484255947664
+          ],
+          "thalassemia_sensitivity": 1.0,
+          "normal_specificity": 1.0,
+          "per_class_recall": {
+            "Normal": 1.0,
+            "Minor": 1.0,
+            "Intermedia": 1.0,
+            "Major": 0.75
+          },
+          "small_group_warning": true
+        }
+      },
+      "selection_cv_std_balanced_accuracy": 0.05182226234930312,
+      "target_met_on_internal_test": false,
+      "accuracy_95pct_lower_bound_meets_target": false,
+      "external_bangladesh": {
+        "status": "not_evaluated",
+        "reason": "HbA2 not measured in supplied cohort."
+      }
+    },
+    "cbc_only": {
+      "features": [
+        "age",
+        "mcv",
+        "mch",
+        "hemoglobin"
+      ],
+      "selected_estimator": "RandomForestClassifier",
+      "selected_parameters": {
+        "classifier": "RandomForestClassifier(class_weight='balanced', n_estimators=200, n_jobs=1,\n                       random_state=42)",
+        "classifier__max_depth": "6",
+        "classifier__min_samples_leaf": "3"
+      },
+      "selection_cv_balanced_accuracy": 0.7065955171950677,
+      "selection_cv_score_is_not_unbiased_final_performance": true,
+      "internal_test": {
+        "n": 196,
+        "accuracy": 0.6377551020408163,
+        "accuracy_95pct_ci": [
+          0.5662292296806928,
+          0.7050441884968859
+        ],
+        "balanced_accuracy_present_classes": 0.6355433632998413,
+        "macro_f1_present_classes": 0.5690255445053753,
+        "thalassemia_sensitivity": 0.7972972972972973,
+        "normal_specificity": 0.6147540983606558,
+        "class_order": [
+          "Normal",
+          "Minor",
+          "Intermedia",
+          "Major"
+        ],
+        "absent_true_classes": [],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.8333333333333334,
+            "recall": 0.6147540983606558,
+            "f1-score": 0.7075471698113207,
+            "support": 122.0
+          },
+          "Minor": {
+            "precision": 0.5121951219512195,
+            "recall": 0.6774193548387096,
+            "f1-score": 0.5833333333333334,
+            "support": 62.0
+          },
+          "Intermedia": {
+            "precision": 0.2857142857142857,
+            "recall": 0.75,
+            "f1-score": 0.41379310344827586,
+            "support": 8.0
+          },
+          "Major": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1-score": 0.5714285714285714,
+            "support": 4.0
+          },
+          "accuracy": 0.6377551020408163,
+          "macro avg": {
+            "precision": 0.5744773519163763,
+            "recall": 0.6355433632998413,
+            "f1-score": 0.5690255445053753,
+            "support": 196.0
+          },
+          "weighted avg": {
+            "precision": 0.7059956386735878,
+            "recall": 0.6377551020408163,
+            "f1-score": 0.6534871453925932,
+            "support": 196.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            75,
+            39,
+            8,
+            0
+          ],
+          [
+            13,
+            42,
+            7,
+            0
+          ],
+          [
+            1,
+            0,
+            6,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            2
+          ]
+        ]
+      },
+      "majority_baseline": {
+        "n": 196,
+        "accuracy": 0.6224489795918368,
+        "accuracy_95pct_ci": [
+          0.550589139304742,
+          0.6905442423248445
+        ],
+        "balanced_accuracy_present_classes": 0.25,
+        "macro_f1_present_classes": 0.1918238993710692,
+        "thalassemia_sensitivity": 0.0,
+        "normal_specificity": 1.0,
+        "class_order": [
+          "Normal",
+          "Minor",
+          "Intermedia",
+          "Major"
+        ],
+        "absent_true_classes": [],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.6224489795918368,
+            "recall": 1.0,
+            "f1-score": 0.7672955974842768,
+            "support": 122.0
+          },
+          "Minor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 62.0
+          },
+          "Intermedia": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 8.0
+          },
+          "Major": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "accuracy": 0.6224489795918368,
+          "macro avg": {
+            "precision": 0.1556122448979592,
+            "recall": 0.25,
+            "f1-score": 0.1918238993710692,
+            "support": 196.0
+          },
+          "weighted avg": {
+            "precision": 0.38744273219491876,
+            "recall": 0.6224489795918368,
+            "f1-score": 0.47760236169939674,
+            "support": 196.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            122,
+            0,
+            0,
+            0
+          ],
+          [
+            62,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "internal_gender_code_audit": {
+        "0": {
+          "n": 124,
+          "accuracy": 0.6048387096774194,
+          "accuracy_95pct_ci": [
+            0.5131006470351223,
+            0.691448034986279
+          ],
+          "thalassemia_sensitivity": 0.7560975609756098,
+          "normal_specificity": 0.5903614457831325,
+          "per_class_recall": {
+            "Normal": 0.5903614457831325,
+            "Minor": 0.6388888888888888,
+            "Intermedia": 0.6
+          },
+          "small_group_warning": false
+        },
+        "1": {
+          "n": 72,
+          "accuracy": 0.6944444444444444,
+          "accuracy_95pct_ci": [
+            0.5746833466855247,
+            0.7976201305699325
+          ],
+          "thalassemia_sensitivity": 0.8484848484848485,
+          "normal_specificity": 0.6666666666666666,
+          "per_class_recall": {
+            "Normal": 0.6666666666666666,
+            "Minor": 0.7307692307692307,
+            "Intermedia": 1.0,
+            "Major": 0.5
+          },
+          "small_group_warning": true
+        }
+      },
+      "selection_cv_std_balanced_accuracy": 0.03714939770347614,
+      "target_met_on_internal_test": false,
+      "accuracy_95pct_lower_bound_meets_target": false,
+      "external_bangladesh": {
+        "n": 617,
+        "accuracy": 0.08265802269043761,
+        "accuracy_95pct_ci": [
+          0.06216163943027774,
+          0.10724945213270508
+        ],
+        "balanced_accuracy_present_classes": 0.10429447852760737,
+        "macro_f1_present_classes": 0.1588785046728972,
+        "thalassemia_sensitivity": 0.4019448946515397,
+        "normal_specificity": null,
+        "class_order": [
+          "Normal",
+          "Minor",
+          "Intermedia",
+          "Major"
+        ],
+        "absent_true_classes": [
+          "Normal"
+        ],
+        "classification_report": {
+          "Normal": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 0.0
+          },
+          "Minor": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 152.0
+          },
+          "Intermedia": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 302.0
+          },
+          "Major": {
+            "precision": 1.0,
+            "recall": 0.3128834355828221,
+            "f1-score": 0.4766355140186916,
+            "support": 163.0
+          },
+          "accuracy": 0.08265802269043761,
+          "macro avg": {
+            "precision": 0.25,
+            "recall": 0.07822085889570553,
+            "f1-score": 0.1191588785046729,
+            "support": 617.0
+          },
+          "weighted avg": {
+            "precision": 0.26418152350081037,
+            "recall": 0.08265802269043761,
+            "f1-score": 0.12591829624804982,
+            "support": 617.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            152,
+            0,
+            0,
+            0
+          ],
+          [
+            130,
+            172,
+            0,
+            0
+          ],
+          [
+            87,
+            7,
+            18,
+            51
+          ]
+        ]
+      },
+      "external_subgroups": {
+        "Gender": {
+          "Male": {
+            "n": 326,
+            "accuracy": 0.08282208588957055,
+            "accuracy_95pct_ci": [
+              0.055288796160200555,
+              0.11821452825349314
+            ],
+            "thalassemia_sensitivity": 0.39263803680981596,
+            "normal_specificity": null,
+            "per_class_recall": {
+              "Minor": 0.0,
+              "Intermedia": 0.0,
+              "Major": 0.3253012048192771
+            },
+            "small_group_warning": false
+          },
+          "Female": {
+            "n": 291,
+            "accuracy": 0.08247422680412371,
+            "accuracy_95pct_ci": [
+              0.053556763096112715,
+              0.12023001632197962
+            ],
+            "thalassemia_sensitivity": 0.41237113402061853,
+            "normal_specificity": null,
+            "per_class_recall": {
+              "Minor": 0.0,
+              "Intermedia": 0.0,
+              "Major": 0.3
+            },
+            "small_group_warning": false
+          }
+        },
+        "Residence_Type": {
+          "Rural": {
+            "n": 258,
+            "accuracy": 0.10077519379844961,
+            "accuracy_95pct_ci": [
+              0.06689186721038047,
+              0.14416685324576684
+            ],
+            "thalassemia_sensitivity": 0.4689922480620155,
+            "normal_specificity": null,
+            "per_class_recall": {
+              "Minor": 0.0,
+              "Intermedia": 0.0,
+              "Major": 0.25742574257425743
+            },
+            "small_group_warning": false
+          },
+          "Urban": {
+            "n": 359,
+            "accuracy": 0.06963788300835655,
+            "accuracy_95pct_ci": [
+              0.04556981978534814,
+              0.10108504426545167
+            ],
+            "thalassemia_sensitivity": 0.35376044568245124,
+            "normal_specificity": null,
+            "per_class_recall": {
+              "Minor": 0.0,
+              "Intermedia": 0.0,
+              "Major": 0.4032258064516129
+            },
+            "small_group_warning": false
+          }
+        }
+      }
+    }
+  },
+  "external_sha256": "1135929ccf7333acd93599776e44f883791cf871882db1a7c1d6769235ef1352",
+  "external_overlap_cbc_profiles_excluded": 0,
+  "external_invalid_values_set_missing": {
+    "age": 0,
+    "mcv": 0,
+    "mch": 0,
+    "hemoglobin": 0
+  }
+}

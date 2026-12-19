@@ -1,0 +1,7 @@
+nmc_number,full_name,council,status,specialty
+# Source of truth for doctor details. We read it live and never copy names/specialties into our database.
+# Fill from the NMC Indian Medical Register (https://www.nmc.org.in), or point NMC_VERIFY_URL at a verifier instead.
+# The first three rows are DEMO entries matching seed_demo.py - delete them for real use.
+NMC-1001-04-L,Anjali Mehta,Demo Council,active,Hematology
+NMC-2044-MH,Rohan Kulkarni,Demo Council,active,Hematology
+NMC-4471-KA,Sneha Rao,Demo Council,active,Hematology

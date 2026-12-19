@@ -1,0 +1,9 @@
+backend/venv
+backend/.env
+backend/*.db
+**/__pycache__
+frontend/node_modules
+frontend/dist
+.git
+backend/uploads
+test_images
