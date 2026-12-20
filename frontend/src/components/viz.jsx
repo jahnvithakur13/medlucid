@@ -104,6 +104,7 @@ const REF = {
   mch: { label: "MCH", unit: "pg", lo: 27, hi: 33, min: 10, max: 40 },
   hba2: { label: "HbA2", unit: "%", lo: 2, hi: 3.5, min: 0, max: 8 },
   hbf: { label: "HbF", unit: "%", lo: 0, hi: 1, min: 0, max: 10 },
+  rdw: { label: "RDW-CV", unit: "%", lo: 11.5, hi: 14.5, min: 5, max: 30 },
 };
 export function RangeGauges({ values }) {
   const [bind, tip] = useTip();

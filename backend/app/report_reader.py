@@ -24,6 +24,7 @@ BLOOD = re.compile(r"\b(AB|A|B|O)\s*(\+|-|–|positive|negative|pos|neg)(?![a-z]
 LABELS = [
     ("cbc_hba2", re.compile(r"^(hb|hemoglobin|haemoglobin)?a2|^hba2")),
     ("cbc_hbf", re.compile(r"^hbf|^fetalh")),
+    ("cbc_rdw", re.compile(r"^rdw(-?cv)?(\(.*\))?[:.]?$|^redcelldistributionwidth(-?cv)?(\(.*\))?[:.]?$|^rdwcv")),
     ("cbc_mch", re.compile(r"^mch(\(.*\))?[:.]?$|\(mch\)|^meancorpuscularhemoglobin(?!conc)")),
     ("cbc_mcv", re.compile(r"^mcv|\(mcv\)|^meancorpuscularvolume")),
     ("cbc_hb", re.compile(r"^(hemoglobin|haemoglobin|hgb|hb)(\(.*\))?[:.]?$")),

@@ -5,7 +5,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
-from app import activity, nearby, nmc, scheduling, uploads, verification
+from app import activity, nearby, nmc, scheduling, smears, uploads, verification
 from app.config import settings
 from app.database import get_db
 from app.dependencies import require_role, require_verified_doctor
@@ -331,6 +331,21 @@ def get_trust_score(
             k: {"reviewed": n, "agreement_rate": round(a / n, 3)} for k, (a, n) in per_class.items()
         },
     }
+
+
+@router.get("/cases/{case_id}/smear-analysis")
+def get_case_smear_analysis(
+    case_id: int,
+    current_user: User = Depends(require_verified_doctor),
+    db: Session = Depends(get_db),
+):
+    """Latest red-cell morphology analysis (CNN + Grad-CAM) for the case; 404 if the patient did not upload a smear photo."""
+    case = db.query(Case).filter(Case.id == case_id).first()
+    if not case:
+        raise HTTPException(status_code=404, detail="Case not found")
+    if not _can_view(db, case, current_user.id):
+        raise HTTPException(status_code=403, detail="This case is assigned to another doctor")
+    return smears.latest(db, case_id)
 
 
 @router.get("/cases/{case_id}/smear")

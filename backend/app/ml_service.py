@@ -76,6 +76,11 @@ def explain(artifact, values, predicted_class):
     return sorted(factors, key=lambda f: abs(f["contribution"]), reverse=True)
 
 
+def can_screen(values):
+    """The HbE / alpha screen needs Hb, MCV, MCH and RDW (age is not used)."""
+    return all(values.get(k) is not None for k in ("hemoglobin", "mcv", "mch", "rdw"))
+
+
 def can_predict(values):
     """The model needs age, Hb, MCV and MCH; HbA2/HbF are optional extras."""
     return all(values.get(k) is not None for k in ("age", "hemoglobin", "mcv", "mch"))
@@ -103,6 +108,59 @@ def predict(values):
 
 def _pct(value):
     return None if value is None else round(100 * value, 1)
+
+
+@lru_cache
+def load_screening():
+    return joblib.load(ARTIFACTS / "models" / "screening.joblib")
+
+
+@lru_cache
+def load_screening_metrics():
+    return json.loads((ARTIFACTS / "reports" / "screening_metrics.json").read_text(encoding="utf-8"))
+
+
+def screening_summary():
+    m = load_screening_metrics()
+    model = m["models"]["screen_basic"]
+    ext, internal, rule = model["external"], model["internal_test"], m["rule_baseline_mcv80_or_mch27"]["external"]
+    return {
+        "dataset": m["dataset"],
+        "features": model["features"],
+        "estimator": model["selected_estimator"],
+        "internal_accuracy_pct": _pct(internal["accuracy"]),
+        "external_n": ext["n"],
+        "external_accuracy_pct": _pct(ext["accuracy"]),
+        "external_accuracy_95ci_pct": [_pct(x) for x in ext["accuracy_95pct_ci"]],
+        "external_per_class_recall_pct": {k: _pct(v) for k, v in ext["per_class_recall"].items()},
+        "external_abnormal_sensitivity_pct": _pct(ext["binary_abnormal"]["sensitivity"]),
+        "external_abnormal_specificity_pct": _pct(ext["binary_abnormal"]["specificity"]),
+        "rule_mcv80_mch27_sensitivity_pct": _pct(rule["sensitivity"]),
+        "rule_mcv80_mch27_specificity_pct": _pct(rule["specificity"]),
+        "limitations": m["limitations"],
+    }
+
+
+def screen(values):
+    """HbE / alpha-thalassemia pattern screen. Returns None when RDW (or Hb / MCV / MCH) was not supplied."""
+    if not can_screen(values):
+        return None
+    artifact = load_screening()
+    row = pd.DataFrame([{name: float(values[name]) for name in artifact["features"]}])
+    probs = dict(zip(artifact["pipeline"].classes_, map(float, artifact["pipeline"].predict_proba(row)[0])))
+    pattern = max(probs, key=probs.get)
+    summary = screening_summary()
+    return {
+        "predicted_pattern": pattern,
+        "display_label": artifact["class_labels"][pattern],
+        "probabilities": {c: round(probs.get(c, 0.0), 4) for c in artifact["classes"]},
+        "class_labels": artifact["class_labels"],
+        "abnormal_probability": round(1 - probs.get("normal", 0.0), 4),
+        "rule_mcv80_or_mch27_positive": bool(values["mcv"] < 80 or values["mch"] < 27),
+        "external_accuracy_pct": summary["external_accuracy_pct"],
+        "warning": artifact["warning"],
+        "clinical_use_allowed": False,
+    }
 
 
 def model_info():
@@ -153,4 +211,5 @@ def model_info():
         "training_rows": metrics["data_audit"]["rows"],
         "training_class_counts": metrics["data_audit"]["class_counts"],
         "models": models,
+        "screening": screening_summary(),
     }

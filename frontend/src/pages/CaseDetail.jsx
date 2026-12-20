@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import SmearResult from "../components/SmearResult";
+import ScreeningResult from "../components/ScreeningResult";
 import Sidebar from "../components/Sidebar";
 import BottomNav from "../components/BottomNav";
 import BackButton from "../components/BackButton";
@@ -8,6 +10,7 @@ import { api, apiImage, caseNo, displayClass, fmt, fmtDate, initials, pct, pillC
 export default function CaseDetail({ user, navigate, logout, caseId, back, canBack }) {
   const [c, setC] = useState(null);
   const [info, setInfo] = useState(null);
+  const [smear, setSmear] = useState(null);
   const [trust, setTrust] = useState(null);
   const [colleagues, setColleagues] = useState([]);
   const [mode, setMode] = useState(null);
@@ -23,6 +26,8 @@ export default function CaseDetail({ user, navigate, logout, caseId, back, canBa
   useEffect(() => {
     if (!caseId) return;
     load();
+    setSmear(null);
+    api(`/doctor/cases/${caseId}/smear-analysis`).then(setSmear).catch(() => {});
     api("/ml/model-info").then(setInfo).catch(() => {});
     api("/doctor/trust-score").then(setTrust).catch(() => {});
     api("/doctor/doctors").then(setColleagues).catch(() => {});
@@ -115,12 +120,12 @@ export default function CaseDetail({ user, navigate, logout, caseId, back, canBa
               </div>
             </div>}
             <label className="form-label" style={{ marginTop: 20 }}>LAB VALUES VS TYPICAL RANGE</label>
-            <RangeGauges values={{ hemoglobin: c.cbc_hb, mcv: c.cbc_mcv, mch: c.cbc_mch, hba2: c.cbc_hba2, hbf: c.cbc_hbf }} />
+            <RangeGauges values={{ hemoglobin: c.cbc_hb, mcv: c.cbc_mcv, mch: c.cbc_mch, hba2: c.cbc_hba2, hbf: c.cbc_hbf, rdw: c.cbc_rdw }} />
             <label className="form-label" style={{ marginTop: 20 }}>BLOOD SMEAR IMAGE</label>
             {imgUrl
               ? <a href={imgUrl} target="_blank" rel="noreferrer"><img src={imgUrl} alt="Patient blood smear" style={{ width: "100%", maxWidth: 420, borderRadius: 6, border: "1px solid #dfe6e7" }} /></a>
               : <div className="small">{c.has_smear ? "Loading image…" : "No image attached by the patient."}</div>}
-            <div className="small" style={{ marginTop: 4 }}>For your visual review only — no Grad-CAM or image model in this version.</div>
+            <div className="small" style={{ marginTop: 4 }}>The patient's own image. If it is a blood-smear photo, the red-cell CNN result with Grad-CAM heatmaps appears in its own section below; a lab-report photo is not analysed.</div>
             <div className="reading"><b>Reading this:</b> each bar on “What drove the score” shows how much the score for “{displayClass(cls)}” drops when that input is replaced by the training-set median (perturbation importance, not SHAP). Red supports the prediction; blue argues against it.</div>
             {p?.warning && <div className="reading" style={{ background: "var(--blush)", color: "#9c4a5e" }}>{p.warning}</div>}
           </section>
@@ -142,6 +147,14 @@ export default function CaseDetail({ user, navigate, logout, caseId, back, canBa
             </section>
           </div>
         </div>
+        <section className="card mt-16" style={{ padding: 16 }}>
+          <span className="pill" style={{ background: "#103f47", color: "#f3c34e" }}>★ HbE / α-THALASSEMIA PATTERN SCREEN (CBC + RDW)</span>
+          <div className="mt-16"><ScreeningResult screening={c.screening} /></div>
+        </section>
+        {smear && <section className="card mt-16" id="smear" style={{ padding: 16 }}>
+          <span className="pill" style={{ background: "#103f47", color: "#f3c34e" }}>★ BLOOD SMEAR · RED-CELL MORPHOLOGY (CNN + GRAD-CAM)</span>
+          <div className="mt-16"><SmearResult smear={smear} /></div>
+        </section>}
       </>}
     </main>
     <BottomNav page="case" navigate={navigate} user={user} logout={logout} />

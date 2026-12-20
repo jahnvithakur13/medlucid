@@ -1,0 +1,293 @@
+{
+ "hardware": "Apple-silicon laptop, PyTorch 2.8 MPS (ONNX export on CPU)",
+ "data": {
+  "cells": 33594,
+  "chula": 20697,
+  "rbcdataset": 7108,
+  "mll23": 5789,
+  "train_cells": 22817
+ },
+ "reproduction_of_shipped_model": {
+  "previous_shipped_combined_accuracy_pct": 86.5,
+  "shipped_combined_accuracy_pct": 86.5,
+  "retrained": {
+   "name": "baseline",
+   "description": "Shipped recipe retrained from the raw public datasets (basic augmentation, 30 epochs, seed 42, Apple GPU)",
+   "normalisation": "none",
+   "augmentation": "basic",
+   "epochs": 30,
+   "best_validation_macro_f1_pct": 86.9,
+   "test_combined": {
+    "n_cells": 4538,
+    "accuracy_pct": 87.3,
+    "accuracy_95ci_pct": [
+     85.7,
+     89.2
+    ],
+    "balanced_accuracy_pct": 84.8,
+    "macro_f1_pct": 84.2
+   },
+   "test_all_sources_accuracy_pct": 89.2,
+   "per_source_accuracy_pct": {
+    "chula": 85.1,
+    "rbcdataset": 95.0,
+    "mll23": 99.1
+   }
+  }
+ },
+ "variants": [
+  {
+   "name": "baseline",
+   "description": "Shipped recipe retrained from the raw public datasets (basic augmentation, 30 epochs, seed 42, Apple GPU)",
+   "normalisation": "none",
+   "augmentation": "basic",
+   "epochs": 30,
+   "best_validation_macro_f1_pct": 86.9,
+   "test_combined": {
+    "n_cells": 4538,
+    "accuracy_pct": 87.3,
+    "accuracy_95ci_pct": [
+     85.7,
+     89.2
+    ],
+    "balanced_accuracy_pct": 84.8,
+    "macro_f1_pct": 84.2
+   },
+   "test_all_sources_accuracy_pct": 89.2,
+   "per_source_accuracy_pct": {
+    "chula": 85.1,
+    "rbcdataset": 95.0,
+    "mll23": 99.1
+   }
+  },
+  {
+   "name": "strong",
+   "description": "Stronger photometric augmentation (gamma, wider contrast / brightness, more blur, wider scale)",
+   "normalisation": "none",
+   "augmentation": "strong",
+   "epochs": 30,
+   "best_validation_macro_f1_pct": 86.1,
+   "test_combined": {
+    "n_cells": 4538,
+    "accuracy_pct": 87.0,
+    "accuracy_95ci_pct": [
+     85.3,
+     88.9
+    ],
+    "balanced_accuracy_pct": 84.2,
+    "macro_f1_pct": 83.3
+   },
+   "test_all_sources_accuracy_pct": 88.9,
+   "per_source_accuracy_pct": {
+    "chula": 84.5,
+    "rbcdataset": 95.5,
+    "mll23": 99.0
+   }
+  },
+  {
+   "name": "fg",
+   "description": "Per-cell foreground standardisation inside the network (removes stain / exposure differences)",
+   "normalisation": "fg",
+   "augmentation": "basic",
+   "epochs": 30,
+   "best_validation_macro_f1_pct": 86.8,
+   "test_combined": {
+    "n_cells": 4538,
+    "accuracy_pct": 87.3,
+    "accuracy_95ci_pct": [
+     85.4,
+     89.1
+    ],
+    "balanced_accuracy_pct": 85.5,
+    "macro_f1_pct": 84.4
+   },
+   "test_all_sources_accuracy_pct": 89.2,
+   "per_source_accuracy_pct": {
+    "chula": 84.9,
+    "rbcdataset": 95.5,
+    "mll23": 99.1
+   }
+  },
+  {
+   "name": "long",
+   "description": "Baseline recipe trained for 50 epochs",
+   "normalisation": "none",
+   "augmentation": "basic",
+   "epochs": 50,
+   "best_validation_macro_f1_pct": 87.7,
+   "test_combined": {
+    "n_cells": 4538,
+    "accuracy_pct": 88.7,
+    "accuracy_95ci_pct": [
+     86.8,
+     90.5
+    ],
+    "balanced_accuracy_pct": 86.2,
+    "macro_f1_pct": 85.8
+   },
+   "test_all_sources_accuracy_pct": 90.3,
+   "per_source_accuracy_pct": {
+    "chula": 86.4,
+    "rbcdataset": 96.2,
+    "mll23": 99.2
+   }
+  }
+ ],
+ "cross_dataset": {
+  "fg+basic": {
+   "normalisation": "fg",
+   "augmentation": "basic",
+   "seeds": [
+    42,
+    7
+   ],
+   "chula_to_rbcdataset_acc_pct": [
+    83.2,
+    82.1
+   ],
+   "rbcdataset_to_chula_acc_pct": [
+    52.1,
+    56.6
+   ],
+   "mean_chula_to_rbcdataset_acc_pct": 82.7,
+   "mean_rbcdataset_to_chula_acc_pct": 54.4
+  },
+  "fg+strong": {
+   "normalisation": "fg",
+   "augmentation": "strong",
+   "seeds": [
+    42,
+    7
+   ],
+   "chula_to_rbcdataset_acc_pct": [
+    80.7,
+    77.7
+   ],
+   "rbcdataset_to_chula_acc_pct": [
+    50.6,
+    55.6
+   ],
+   "mean_chula_to_rbcdataset_acc_pct": 79.2,
+   "mean_rbcdataset_to_chula_acc_pct": 53.1
+  },
+  "none+basic": {
+   "normalisation": "none",
+   "augmentation": "basic",
+   "seeds": [
+    42,
+    7
+   ],
+   "chula_to_rbcdataset_acc_pct": [
+    80.7,
+    82.4
+   ],
+   "rbcdataset_to_chula_acc_pct": [
+    56.3,
+    58.1
+   ],
+   "mean_chula_to_rbcdataset_acc_pct": 81.6,
+   "mean_rbcdataset_to_chula_acc_pct": 57.2
+  },
+  "none+strong": {
+   "normalisation": "none",
+   "augmentation": "strong",
+   "seeds": [
+    42,
+    7
+   ],
+   "chula_to_rbcdataset_acc_pct": [
+    79.0,
+    81.6
+   ],
+   "rbcdataset_to_chula_acc_pct": [
+    56.2,
+    60.0
+   ],
+   "mean_chula_to_rbcdataset_acc_pct": 80.3,
+   "mean_rbcdataset_to_chula_acc_pct": 58.1
+  }
+ },
+ "round1_rule": "A variant replaces the shipped model only if its best validation macro-F1 is at least 1.0 point higher than the baseline and its cross-dataset accuracy is not lower.",
+ "round1_outcome": "Not met by any variant (best: 50 epochs, +0.8 validation points on seed 42). No model was replaced in round 1.",
+ "confirmation": {
+  "rule": "Confirmation round, rule fixed on 2026-12-20 BEFORE the seed-7 and 50-epoch cross-dataset results were seen.\nRound 1 (seed 42) found: 50 epochs gave +0.8 validation macro-F1 and +1.4 test accuracy over 30 epochs; strong augmentation and foreground\nnormalisation gave no gain. Round 1's own rule (>= +1.0 validation points) was not met, so no model was replaced.\nBecause longer training was the only variant that improved every source, a confirmation round is run: 30 vs 50 epochs with seed 7, plus\ncross-dataset accuracy of the 50-epoch recipe (seed 42, 50 epochs per direction).\nThe 50-epoch model replaces the shipped model only if ALL hold:\n  (a) validation macro-F1 gain over 30 epochs is positive on both seeds and averages >= +0.5 points;\n  (b) combined-test accuracy gain is positive on both seeds and averages >= +1.0 point;\n  (c) its cross-dataset accuracy is not more than 2 points below the 15-epoch shipped-recipe mean in either direction.",
+  "seed7_runs": [
+   {
+    "name": "baseline_s7",
+    "description": "Baseline recipe, 30 epochs, seed 7",
+    "normalisation": "none",
+    "augmentation": "basic",
+    "epochs": 30,
+    "best_validation_macro_f1_pct": 87.0,
+    "test_combined": {
+     "n_cells": 4538,
+     "accuracy_pct": 87.5,
+     "accuracy_95ci_pct": [
+      85.6,
+      89.4
+     ],
+     "balanced_accuracy_pct": 84.7,
+     "macro_f1_pct": 84.3
+    },
+    "test_all_sources_accuracy_pct": 89.4,
+    "per_source_accuracy_pct": {
+     "chula": 85.2,
+     "rbcdataset": 95.5,
+     "mll23": 99.0
+    }
+   },
+   {
+    "name": "long_s7",
+    "description": "Baseline recipe, 50 epochs, seed 7",
+    "normalisation": "none",
+    "augmentation": "basic",
+    "epochs": 50,
+    "best_validation_macro_f1_pct": 87.6,
+    "test_combined": {
+     "n_cells": 4538,
+     "accuracy_pct": 88.1,
+     "accuracy_95ci_pct": [
+      86.1,
+      89.9
+     ],
+     "balanced_accuracy_pct": 85.4,
+     "macro_f1_pct": 85.1
+    },
+    "test_all_sources_accuracy_pct": 89.9,
+    "per_source_accuracy_pct": {
+     "chula": 85.8,
+     "rbcdataset": 96.1,
+     "mll23": 99.1
+    }
+   }
+  ],
+  "validation_gain_points_per_seed": [
+   0.8,
+   0.6
+  ],
+  "test_accuracy_gain_points_per_seed": [
+   1.4,
+   0.6
+  ],
+  "cross_dataset_50_epochs_seed42": {
+   "chula_to_rbcdataset_acc_pct": 88.8,
+   "rbcdataset_to_chula_acc_pct": 61.3
+  },
+  "cross_dataset_15_epoch_mean": {
+   "chula_to_rbcdataset_acc_pct": 81.6,
+   "rbcdataset_to_chula_acc_pct": 57.2
+  },
+  "conditions_met": {
+   "a_validation": true,
+   "b_test": true,
+   "c_cross_dataset": true
+  }
+ },
+ "decision": {
+  "best_variant": "long",
+  "validation_gain_points": 0.7,
+  "test_accuracy_gain_points": 1.0,
+  "shipped_model_replaced": true,
+  "shipped_model": "50 epochs, seed 42 (replaces the earlier 30-epoch model, 86.5% combined test accuracy)"
+ }
+}

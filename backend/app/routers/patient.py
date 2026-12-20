@@ -1,16 +1,16 @@
 import json
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
 from sqlalchemy.orm import Session
 
 from pydantic import BaseModel, Field
 
-from app import activity, healthbot, ml_service, nearby, report_reader, scheduling, uploads
+from app import activity, healthbot, ml_service, nearby, report_reader, scheduling, smear_service, smears, uploads
 from app.database import get_db
 from app.dependencies import require_role
 from app.doctors import verified_doctors, is_verified_doctor, nearby_doctors
 from app.models import (
-    User, Case, Prediction, Appointment, DoctorProfile, StatusUpdate, RoleEnum, CaseStatusEnum
+    User, Case, Prediction, Appointment, DoctorProfile, StatusUpdate, RoleEnum, CaseStatusEnum, CbcScreening, SmearAnalysis
 )
 from app.schemas import CaseCreate, PatientCaseOut, DoctorOut, AppointmentCreate, StatusUpdateCreate
 
@@ -26,6 +26,7 @@ def create_case(
     """Patient submits a report. Lab values are optional; when age, Hb, MCV and MCH are all present the model
     runs immediately and is stored for the doctor. The patient only ever gets a normal/abnormal flag."""
     values = payload.to_model_input()
+    screening = ml_service.screen(values)   # HbE / alpha pattern screen: needs Hb, MCV, MCH and RDW (doctor-only result)
     result = None
     if ml_service.can_predict(values):
         try:
@@ -58,6 +59,8 @@ def create_case(
             model_variant=result["model_variant"],
             warning=result["warning"],
         )
+    if screening:
+        case.screening_row = CbcScreening(rdw=payload.cbc_rdw, result=json.dumps(screening))
     db.add(case)
     db.commit()
     db.refresh(case)
@@ -145,15 +148,35 @@ def _own_case(db, case_id, user):
 def upload_smear(
     case_id: int,
     file: UploadFile = File(...),
+    kind: str = Form("report"),
     current_user: User = Depends(require_role(RoleEnum.patient)),
     db: Session = Depends(get_db),
 ):
-    """Attach a blood-smear image (PNG/JPEG, max 5 MB). Stored for the reviewing doctor; the AI does not analyse it."""
+    """Attach the report / smear image (PNG/JPEG, max 5 MB) for the reviewing doctor. When kind == "smear" the photo is also
+    analysed by the red-cell CNN; that analysis is stored for the doctor and never shown to the patient."""
+    if kind not in ("report", "smear"):
+        raise HTTPException(status_code=422, detail="kind must be 'report' or 'smear'")
     case = _own_case(db, case_id, current_user)
     case.blood_smear_image_path = uploads.save_smear(file, case.blood_smear_image_path)
+    db.query(SmearAnalysis).filter(SmearAnalysis.case_id == case.id).delete()   # an analysis belongs to the image it was run on
     db.commit()
-    activity.log(db, current_user, "smear_uploaded", case.id)
-    return {"message": "Image attached", "has_smear": True}
+    analysed, note = False, None
+    if kind == "smear":
+        data = (uploads.UPLOAD_DIR / case.blood_smear_image_path).read_bytes()
+        try:
+            looks_like_report = len(report_reader.extract(data)) >= 2   # a lab report is not a smear: never run the cell CNN on it
+        except Exception:
+            looks_like_report = False
+        if looks_like_report:
+            note = "This looks like a lab report, not a blood-smear photo, so no cell analysis was run. The image is saved for your doctor."
+        else:
+            try:
+                smears.save(db, case.id, smear_service.analyze(data))
+                analysed = True
+            except ValueError as exc:   # unreadable photo or no red cells found: the image itself is still saved for the doctor
+                note = str(exc)
+    activity.log(db, current_user, "smear_uploaded", case.id, f"kind={kind} analysed={analysed}")
+    return {"message": "Image attached", "has_smear": True, "analysed": analysed, "note": note}
 
 
 @router.get("/cases/{case_id}/smear")

@@ -1,0 +1,90 @@
+{
+ "dataset": "Chula RBC-12 'RBC Diseases' folder (unlabelled per-disease smear photographs)",
+ "diseases": {
+  "HE": {
+   "images": 53,
+   "red_cells": 2374,
+   "shape_pct": {
+    "normal": 2.8,
+    "target_cell": 0.0,
+    "teardrop": 2.2,
+    "elliptocyte": 90.6,
+    "stomatocyte": 0.1,
+    "spherocyte": 1.9,
+    "hypochromic": 0.2,
+    "schistocyte": 1.4,
+    "spiculated": 0.7
+   },
+   "thalassemia_associated_pct": 93.0,
+   "abnormal_pct": 97.2
+  },
+  "HS": {
+   "images": 10,
+   "red_cells": 420,
+   "shape_pct": {
+    "normal": 37.4,
+    "target_cell": 0.2,
+    "teardrop": 0.0,
+    "elliptocyte": 0.7,
+    "stomatocyte": 1.2,
+    "spherocyte": 55.2,
+    "hypochromic": 1.0,
+    "schistocyte": 4.0,
+    "spiculated": 0.2
+   },
+   "thalassemia_associated_pct": 1.9,
+   "abnormal_pct": 62.6
+  },
+  "Iron deficiency anemia": {
+   "images": 18,
+   "red_cells": 387,
+   "shape_pct": {
+    "normal": 32.0,
+    "target_cell": 4.7,
+    "teardrop": 5.4,
+    "elliptocyte": 4.7,
+    "stomatocyte": 4.7,
+    "spherocyte": 4.1,
+    "hypochromic": 34.4,
+    "schistocyte": 1.8,
+    "spiculated": 8.3
+   },
+   "thalassemia_associated_pct": 49.2,
+   "abnormal_pct": 68.0
+  },
+  "Megaloblastic anemia": {
+   "images": 20,
+   "red_cells": 781,
+   "shape_pct": {
+    "normal": 65.2,
+    "target_cell": 0.9,
+    "teardrop": 1.9,
+    "elliptocyte": 23.0,
+    "stomatocyte": 5.2,
+    "spherocyte": 2.8,
+    "hypochromic": 0.4,
+    "schistocyte": 0.1,
+    "spiculated": 0.4
+   },
+   "thalassemia_associated_pct": 26.2,
+   "abnormal_pct": 34.8
+  },
+  "Thalassemia": {
+   "images": 20,
+   "red_cells": 1182,
+   "shape_pct": {
+    "normal": 35.8,
+    "target_cell": 2.2,
+    "teardrop": 12.8,
+    "elliptocyte": 29.8,
+    "stomatocyte": 4.2,
+    "spherocyte": 7.2,
+    "hypochromic": 4.6,
+    "schistocyte": 3.2,
+    "spiculated": 0.3
+   },
+   "thalassemia_associated_pct": 49.4,
+   "abnormal_pct": 64.2
+  }
+ }
+}

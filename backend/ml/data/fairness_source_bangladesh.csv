@@ -1,0 +1,618 @@
+Patient_ID,Current_Age,Gender,Residence_Type,Education_Level,Monthly_Household_Income,Travel_Time_to_Hospital (min),School/Work_Impact,Age_at_Diagnosis,Thalassemia_Type,Splenectomy_Status,Self-Reported_Comorbidities,Pre-Transfusion_Hb (g/dL),Serum_Ferritin (ng/mL),MCV (fL),MCH (pg),RDW (%),Reticulocyte_Count (%),HbF_Percent (%),Transfusion_Frequency (units/month),Iron_Chelation_Therapy,Chelation_Adherence,BMI (kg/m²),Mental_Health_Status
+1,4,Male,Rural,,"25,000",90.0,High,1.5,Major,Yes,Iron overload,6.5,2800,62,18.0,24,8.0,30.0,3.0,DFX + DFP,Low,14.2,Bad
+2,12,Female,Urban,Primary,"25,000",40.0,Moderate,3.0,Major,No,Growth delay,7.2,1900,66,20.0,22,6.0,25.0,2.5,DFX,High,15.8,Bad
+3,17,Male,Urban,Secondary,"30,000",25.0,Mild,6.0,Intermedia,No,,9.8,1100,72,23.0,18,3.0,10.0,1.0,DFP,Medium,19.5,Good
+4,25,Female,Urban,Graduate,"45,000",10.0,,8.0,Intermedia,No,Hypothyroid,10.2,700,76,25.0,14,2.0,5.0,0.5,DFX,High,20.8,Good
+5,28,Male,Urban,Graduate,"55,000",,,20.0,Minor,No,,12.8,150,82,28.0,12,1.0,1.5,0.0,,,23.4,Good
+6,7,Male,Rural,Preschool,"40,000",85.0,High,1.2,Major,Yes,Iron overload,6.4,2900,61,17.0,25,8.5,32.0,3.5,DFX + DFP,Low,13.8,Bad
+7,11,Female,Urban,Primary,"25,000",35.0,Moderate,2.8,Major,No,Growth delay,7.5,2100,64,19.0,22,6.2,28.0,2.7,DFX,High,15.1,Bad
+8,16,Male,Urban,Secondary,"35,000",20.0,Mild,6.5,Intermedia,No,,9.5,1000,70,22.0,18,3.1,12.0,1.0,DFP,Medium,19.2,Good
+9,26,Female,Urban,Graduate,"45,000",180.0,,7.8,Intermedia,No,Hypothyroidism,10.1,800,76,25.0,14,2.2,6.0,0.4,DFX,High,21.3,Good
+10,30,Male,Urban,Postgraduate,"55,000",320.0,,15.0,Minor,No,,13.2,170,83,29.0,12,1.0,1.8,0.0,,,24.6,Good
+11,16,Male,Urban,Secondary,"35,000",20.0,Mild,6.5,Intermedia,No,,9.5,1000,70,22.0,18,3.1,12.0,1.0,DFP,Medium,19.2,Good
+12,26,Female,Urban,Primary,"45,000",10.0,,7.8,Intermedia,No,Hypothyroidism,10.1,800,76,25.0,14,2.2,6.0,0.4,DFX,High,21.3,Good
+13,30,Male,Urban,Postgraduate,"55,000",12.0,,11.0,Minor,No,,13.2,170,83,29.0,12,1.0,1.8,0.0,,,24.6,Good
+14,4,Male,Rural,Preschool,"40,000",85.0,High,1.2,Major,Yes,,6.4,2900,61,17.0,25,8.5,32.0,3.5,DFX ,Low,13.8,Bad
+15,11,Female,Urban,Primary,"25,000",35.0,Moderate,2.8,Major,No,Growth delay,7.5,2100,64,19.0,22,6.2,28.0,2.7,DFX,High,15.1,Bad
+16,6,Female,Rural,Primary,"40,000",120.0,High,1.5,Major,Yes,Iron overload,6.8,3100,60,18.0,26,9.0,34.0,3.8,DFX + DFP,Medium,13.4,Bad
+17,9,Male,Urban,Primary,"20,000",25.0,Moderate,2.2,Major,No,Hepatitis C,7.0,2400,65,20.0,23,7.2,27.0,3.0,DFX,High,15.0,Bad
+18,14,Female,Rural,Secondary,"30,000",60.0,High,3.0,Major,Yes,Joint pain,6.2,3200,58,16.0,27,8.7,33.0,4.0,DFX + DFP,Low,13.1,Bad
+19,19,Male,Urban,Graduate,"35,000",15.0,Mild,5.5,Intermedia,No,Gallstones,9.6,1200,72,23.0,17,3.5,10.0,1.0,DFP,Medium,20.2,Bad
+20,22,Female,Rural,Graduate,"30,000",80.0,Moderate,7.0,Intermedia,No,Irregular menstruation,10.4,900,75,24.0,15,2.4,8.0,0.8,DFX,High,21.7,Good
+21,27,Male,Urban,Primary,"50,000",10.0,,18.0,Minor,No,,13.1,160,82,28.0,12,1.2,1.5,0.0,,,23.0,Good
+22,33,Female,Urban,Secondary,"65,000",12.0,,20.0,Minor,No,Iron deficiency (past),12.9,190,84,30.0,13,1.0,1.3,0.0,,,24.1,Good
+23,35,Female,Rural,Secondary,"25,000",90.0,Mild,6.5,Intermedia,Yes,Diabetes,10.0,1100,73,22.0,16,2.8,7.0,0.5,DFX,High,25.3,Bad
+24,40,Female,Urban,Secondary,"60,000",210.0,,19.0,Minor,No,,13.5,150,85,30.0,12,1.1,1.0,0.0,,,24.7,Good
+25,24,Male,Urban,Graduate,"40,000",120.0,,4.5,Intermedia,No,Hypogonadism,10.3,850,74,24.0,14,2.1,6.5,0.6,DFP,Medium,20.9,Bad
+26,13,Female,Urban,Secondary,"30,000",20.0,Mild,3.5,Major,Yes,Joint deformity,6.7,3150,60,17.0,26,8.0,31.0,3.5,DFX + DFP,Medium,13.6,Bad
+27,17,Male,Rural,Secondary,"25,000",50.0,Moderate,6.0,Intermedia,No,,9.9,1050,71,22.0,18,3.3,11.0,0.9,DFP,Medium,18.6,Good
+28,20,Female,Urban,Graduate,"25,000",15.0,,8.0,Intermedia,No,Osteopenia,10.5,920,75,25.0,16,2.6,7.0,0.6,DFX,High,20.1,Good
+29,31,Male,Urban,Postgraduate,"55,000",120.0,,19.5,Minor,No,,13.3,180,83,30.0,12,1.1,1.2,0.0,,,23.8,Good
+30,29,Male,Urban,Postgraduate,"60,000",8.0,,21.0,Minor,No,,13.0,175,84,28.0,13,1.0,1.0,0.0,,,22.6,Good
+31,26,Male,Rural,Graduate,"40,000",45.0,Mild,6.3,Intermedia,No,Hypogonadism,10.2,870,72,23.0,15,2.5,6.0,0.5,DFX,High,20.8,Bad
+32,38,Female,Urban,Secondary,"70,000",12.0,,19.0,Minor,No,,13.6,140,86,31.0,11,0.9,1.1,0.0,,,25.0,Good
+33,18,Male,Urban,Graduate,"45,000",180.0,Mild,5.0,Intermedia,No,Gallstones,10.0,980,74,24.0,14,2.3,6.8,0.7,DFP,Medium,19.5,Bad
+34,7,Female,Rural,Primary,"40,000",75.0,High,1.8,Major,Yes,Liver enlargement,6.2,3300,59,16.0,27,9.5,35.0,4.0,DFP,Low,12.9,Bad
+35,10,Male,Urban,Primary,"25,000",28.0,Moderate,2.0,Major,No,Hepatomegaly,7.2,2500,63,18.0,23,6.9,26.0,2.9,DFX,High,14.7,Bad
+36,25,Female,Urban,Primary,"50,000",10.0,,19.0,Minor,No,,13.2,170,84,29.0,11,1.2,1.2,0.0,,,24.0,Good
+37,30,Male,Urban,Graduate,"55,000",110.0,,20.5,Minor,No,,13.0,160,83,28.0,12,1.0,1.0,0.0,,,23.5,Good
+38,28,Male,Rural,Graduate,"35,000",35.0,Mild,6.0,Intermedia,Yes,Irregular menstruation,10.1,890,73,22.0,15,2.9,6.0,0.6,DFP,Medium,21.2,Bad
+39,35,Male,Urban,Postgraduate,"65,000",15.0,,18.5,Minor,No,,13.4,150,85,30.0,10,0.8,1.0,0.0,,,25.4,Good
+40,23,Female,Urban,Graduate,"40,000",20.0,Mild,5.0,Intermedia,No,Hypothyroidism,10.4,950,75,25.0,14,2.3,7.2,0.7,DFX,High,20.3,Bad
+41,5,Male,Rural,Preschool,"45,000",80.0,High,1.2,Major,Yes,Heart complications,6.3,3450,61,17.0,28,10.1,36.0,4.2,DFX + DFP,Low,12.2,Bad
+42,8,Female,Urban,Primary,"25,000",20.0,Moderate,2.0,Major,No,Liver swelling,6.9,2900,64,18.0,25,8.5,30.0,3.6,DFX,High,14.0,Bad
+43,12,Female,Rural,Secondary,"30,000",55.0,Moderate,3.5,Major,Yes,Joint pain,6.5,3100,60,16.0,26,9.0,33.0,3.9,DFX + DFP,Medium,13.2,Bad
+44,16,Female,Urban,Secondary,"30,000",18.0,Mild,6.2,Intermedia,No,,9.7,980,72,21.0,18,3.6,10.0,1.0,DFP,Medium,18.1,Good
+45,21,Male,Rural,Graduate,"30,000",65.0,Mild,7.5,Intermedia,No,Gallstones,10.5,910,74,23.0,16,2.7,7.0,0.8,DFX,High,20.6,Good
+46,11,Female,Rural,Secondary,"30,000",70.0,Moderate,3.0,Major,Yes,Cardiac arrhythmia,6.3,3250,60,16.0,27,8.7,34.0,4.0,DFX + DFP,Medium,13.0,Bad
+47,15,Male,Urban,Secondary,"25,000",25.0,Mild,5.0,Intermedia,No,,9.8,1020,71,21.0,19,3.4,10.0,1.1,DFP,Medium,18.2,Good
+48,19,Female,Urban,Primary,"40,000",12.0,,7.2,Intermedia,No,Early osteoporosis,10.6,920,74,24.0,17,2.6,8.0,0.7,DFX,High,20.4,Good
+49,33,Male,Urban,Graduate,"50,000",15.0,,20.0,Minor,No,,13.4,160,85,30.0,11,1.0,1.2,0.0,,,24.8,Good
+50,27,Female,Rural,Graduate,"35,000",45.0,Mild,5.5,Intermedia,No,Fertility issues,10.0,880,73,22.0,16,2.8,6.5,0.8,DFP,Medium,21.0,Bad
+51,39,Female,Urban,Secondary,"70,000",100.0,,18.0,Minor,No,,13.5,145,86,31.0,10,0.9,1.1,0.0,,,25.3,Good
+52,17,Male,Rural,Secondary,"25,000",60.0,Moderate,6.0,Intermedia,Yes,Bone deformity,10.2,940,72,23.0,15,2.5,7.3,0.9,DFX,High,19.4,Bad
+53,23,Female,Urban,Graduate,"45,000",20.0,Mild,4.8,Intermedia,No,Irregular periods,10.3,890,74,24.0,14,2.2,7.5,0.6,DFP,Medium,20.0,Bad
+54,6,Female,Rural,Primary,"35,000",90.0,High,1.5,Major,Yes,Growth retardation,6.1,3500,58,15.0,29,10.5,37.0,4.5,DFX + DFP,Low,12.0,Bad
+55,9,Male,Urban,Primary,"30,000",30.0,Moderate,2.2,Major,No,Liver fibrosis,6.8,2800,62,17.0,26,9.2,32.0,3.7,DFX,High,13.8,Bad
+56,28,Female,Rural,Graduate,"35,000",40.0,Mild,6.2,Intermedia,No,Fertility issues,10.2,900,72,22.0,15,2.6,7.0,0.7,DFP,Medium,21.1,Bad
+57,37,Female,Urban,Primary,"60,000",140.0,,17.5,Minor,No,,13.6,150,86,30.0,10,0.9,1.0,0.0,,,25.5,Good
+58,18,Male,Rural,Secondary,"30,000",55.0,Moderate,6.5,Intermedia,Yes,Bone deformity,10.0,920,71,22.0,15,2.4,7.5,0.9,DFX,High,19.0,Bad
+59,24,Female,Urban,Graduate,"40,000",18.0,Mild,5.2,Intermedia,No,Irregular periods,10.5,880,74,24.0,13,2.3,7.8,0.7,DFP,Medium,20.3,Bad
+60,13,Female,Rural,Secondary,"40,000",60.0,Moderate,3.8,Major,Yes,Joint pain,6.4,3200,61,16.0,27,9.0,33.0,4.0,DFP,Medium,13.3,Bad
+61,16,Male,Urban,Secondary,"25,000",22.0,Mild,6.0,Intermedia,No,,9.9,1010,70,21.0,18,3.5,11.0,1.0,DFP,Medium,18.0,Good
+62,20,Female,Urban,Graduate,"35,000",130.0,,7.0,Intermedia,No,Early osteoporosis,10.4,940,73,23.0,16,2.7,9.0,0.8,DFX,High,20.1,Good
+63,31,Male,Urban,Primary,"50,000",18.0,,19.0,Minor,No,,13.3,165,85,29.0,11,1.1,1.2,0.0,,,24.7,Good
+64,10,Male,Urban,Primary,"25,000",25.0,Moderate,2.5,Major,No,Liver fibrosis,6.7,2950,62,17.0,26,9.1,31.0,3.8,DFX,High,13.6,Bad
+65,11,Female,Urban,Primary,"50,000",25.0,Moderate,3.0,Major,No,,8.0,2700,68,23.0,25,9.5,32.0,3.9,DFX,High,13.4,Bad
+66,13,Male,Rural,Secondary,"40,000",70.0,Moderate,3.7,Major,Yes,Joint pain,6.1,3300,59,16.0,28,8.8,34.0,4.1,DFX + DFP,Medium,13.1,Bad
+67,14,Female,Urban,Secondary,"25,000",20.0,Mild,5.5,Intermedia,No,,9.8,1000,70,21.0,19,3.6,11.0,1.2,DFP,Medium,18.5,Good
+68,18,Male,Urban,Graduate,"40,000",15.0,,6.8,Intermedia,No,Osteoporosis,10.3,920,73,23.0,17,2.9,9.0,0.9,DFX,High,20.7,Good
+69,29,Female,Urban,Postgraduate,"55,000",12.0,,14.0,Minor,No,,13.3,165,85,29.0,12,1.2,1.0,0.0,,,24.6,Good
+70,26,Male,Rural,Graduate,"35,000",60.0,Mild,6.0,Intermedia,No,Fertility issues,10.1,890,72,22.0,16,2.7,7.0,0.7,DFP,Medium,21.4,Bad
+71,36,Female,Urban,Postgraduate,"65,000",13.0,,18.0,Minor,No,,13.7,150,86,30.0,11,0.9,1.0,0.0,,,25.4,Good
+72,19,Male,Rural,Secondary,"25,000",60.0,Moderate,6.0,Intermedia,Yes,Bone deformity,10.2,935,71,22.0,15,2.4,8.0,0.9,DFX,High,19.3,Bad
+73,25,Female,Urban,Graduate,"45,000",18.0,Mild,5.0,Intermedia,No,Irregular periods,10.4,880,74,24.0,14,2.1,7.0,0.6,DFP,Medium,20.2,Bad
+74,11,Male,Rural,Secondary,"40,000",75.0,Moderate,4.0,Major,Yes,Bone pain,6.3,3350,60,16.0,28,8.9,35.0,4.2,DFX + DFP,Medium,13.0,Bad
+75,15,Female,Urban,Secondary,"30,000",18.0,Mild,6.0,Intermedia,No,,9.7,980,69,22.0,18,3.8,10.0,1.1,DFP,Medium,18.7,Good
+76,19,Male,Urban,Graduate,"36,500",14.0,,7.2,Intermedia,No,Osteoporosis,10.1,900,72,23.0,16,2.8,8.0,0.8,DFX,High,21.0,Good
+77,30,Female,Urban,Postgraduate,"50,000",13.0,,20.0,Minor,No,,13.5,160,84,29.0,12,1.1,1.0,0.0,,,24.9,Good
+78,27,Male,Rural,Graduate,"30,000",45.0,Mild,5.8,Intermedia,No,Fertility problems,10.0,890,71,21.0,15,2.6,7.0,0.7,DFP,Medium,21.3,Bad
+79,38,Male,Urban,Secondary,"65,000",15.0,,18.0,Minor,No,,13.8,155,85,30.0,10,0.8,1.0,0.0,,,25.3,Good
+80,20,Male,Rural,Secondary,"25,000",60.0,Moderate,6.3,Intermedia,Yes,Bone deformity,10.3,930,70,22.0,15,2.5,9.0,1.0,DFX,High,19.4,Bad
+81,26,Female,Urban,Graduate,"45,000",20.0,Mild,5.5,Intermedia,No,Irregular menstruation,10.6,875,73,23.0,13,2.0,8.0,0.7,DFP,Medium,20.5,Bad
+82,5,Male,Rural,,"30,500",90.0,High,1.0,Major,Yes,Heart failure,5.5,3700,58,15.0,30,11.5,40.0,4.9,DFX + DFP,Low,11.2,Bad
+83,8,Female,Urban,Primary,"20,500",30.0,Moderate,2.8,Major,No,Liver cirrhosis,6.8,3050,61,17.0,27,9.4,33.0,4.0,DFX,High,13.5,Bad
+84,17,Female,Urban,Graduate,"35,000",17.0,,6.5,Intermedia,No,Osteoporosis,10.4,890,74,23.0,15,3.0,10.0,1.0,DFX,High,20.4,Good
+85,28,Male,Urban,Graduate,"50,000",14.0,,19.0,Minor,No,,13.6,170,85,30.0,11,1.0,2.0,0.0,,,24.7,Good
+86,25,Female,Rural,Graduate,"30,000",42.0,Mild,6.2,Intermedia,No,Fertility issues,10.3,910,72,22.0,16,2.8,8.0,0.8,DFP,Medium,21.6,Bad
+87,34,Male,Urban,Postgraduate,"60,000",16.0,,18.0,Minor,No,,13.9,160,86,31.0,10,0.9,1.0,0.0,,,25.5,Good
+88,21,Female,Urban,Secondary,"25,000",62.0,Moderate,6.1,Intermedia,Yes,Bone deformity,10.6,940,70,23.0,15,2.6,9.0,1.1,DFX,High,19.7,Bad
+89,3,Female,Rural,,"45,000",100.0,High,0.9,Major,Yes,Cardiac complications,5.2,3800,56,14.0,33,12.1,42.0,5.1,DFX + DFP,Low,10.8,Bad
+90,6,Male,Urban,Primary,"25,000",28.0,Moderate,2.6,Major,No,Liver fibrosis,6.9,3000,63,17.0,26,9.2,32.0,3.8,DFX,High,13.6,Bad
+91,9,Female,Rural,Primary,"20,000",65.0,Moderate,3.9,Major,Yes,Bone pain,6.4,3400,59,16.0,27,8.7,35.0,4.3,DFX + DFP,Medium,13.3,Bad
+92,13,Male,Urban,Secondary,"25,000",22.0,Mild,5.7,Intermedia,No,,9.6,970,71,22.0,18,3.7,11.0,1.3,DFP,Medium,18.9,Good
+93,10,Male,Rural,Secondary,"30,000",70.0,Moderate,4.2,Major,Yes,Bone pain,6.2,3350,60,15.0,28,9.0,36.0,4.3,DFX + DFP,Medium,13.2,Bad
+94,14,Female,Urban,Secondary,"25,000",20.0,Mild,5.8,Intermedia,No,,9.8,1000,70,22.0,17,3.9,10.0,1.2,DFP,Medium,19.0,Good
+95,18,Male,Urban,Graduate,"40,000",150.0,,6.7,Intermedia,No,Osteoporosis,10.3,880,73,24.0,14,2.9,9.0,0.9,DFX,High,21.5,Good
+96,29,Female,Urban,Secondary,"50,000",140.0,,18.0,Minor,No,,13.7,165,86,30.0,11,1.0,2.0,0.0,,,25.0,Good
+97,26,Male,Rural,Graduate,"35,000",40.0,Mild,6.0,Intermedia,No,Fertility issues,10.1,920,72,22.0,15,2.7,7.0,0.8,DFP,Medium,21.8,Bad
+98,35,Female,Rural,Postgraduate,"65,000",16.0,,18.0,Minor,No,,14.0,155,87,31.0,9,0.8,1.0,0.0,,,26.0,Good
+99,22,Male,Rural,Secondary,"20,000",60.0,Moderate,6.3,Intermedia,Yes,Bone deformity,10.5,950,69,23.0,16,2.7,9.0,1.1,DFX,High,19.8,Bad
+100,7,Female,Urban,Primary,"25,000",25.0,Moderate,3.0,Major,No,Liver issues,7.1,3100,62,16.0,27,9.5,34.0,4.1,DFX,High,14.0,Bad
+101,2,Female,Rural,,"25,000",110.0,High,0.5,Major,Yes,Growth delay,4.9,4100,55,13.0,35,13.2,45.0,5.5,DFX,Low,10.1,Bad
+102,5,Male,Urban,,"30,000",30.0,Moderate,2.1,Major,No,Liver complications,6.6,3150,61,17.0,28,10.1,37.0,4.2,DFX,High,13.4,Bad
+103,11,Female,Urban,Secondary,"15,000",80.0,High,4.5,Major,Yes,Cardiac irregularities,6.1,3300,60,16.0,29,8.9,38.0,4.6,DFX + DFP,Medium,12.9,Bad
+104,15,Male,Urban,Secondary,"30,000",25.0,Low,5.6,Intermedia,No,,9.4,1050,72,22.0,18,3.5,11.0,1.2,DFP,Medium,19.3,Good
+105,19,Female,Urban,Graduate,"40,000",20.0,,6.4,Intermedia,No,Osteopenia,10.2,880,75,24.0,15,2.8,10.0,1.0,,High,21.2,Good
+106,30,Male,Urban,Postgraduate,"50,000",10.0,,21.0,Minor,No,,13.5,150,85,29.0,10,0.8,2.0,0.0,,,24.4,Good
+107,23,Male,Rural,Graduate,"35,000",50.0,Mild,7.0,Intermedia,No,Hormonal imbalance,10.0,940,70,23.0,16,2.6,8.0,0.9,DFP,Medium,20.5,Bad
+108,32,Male,Urban,Postgraduate,"65,000",15.0,,19.0,Minor,No,,14.0,140,86,30.0,9,0.7,1.0,0.0,,,26.2,Good
+109,20,Male,Rural,Secondary,"20,000",65.0,Moderate,6.2,Intermedia,Yes,Skeletal deformities,10.7,990,68,22.0,17,2.9,9.0,1.0,DFX,High,19.0,Bad
+110,26,Male,Urban,Graduate,"50,000",17.0,Mild,6.1,Intermedia,No,Sexual dysfunction,10.9,900,73,25.0,14,2.4,7.0,0.7,DFP,Medium,21.0,Bad
+111,21,Male,Urban,Graduate,"40,000",12.0,,6.1,Intermedia,No,Mild bone pain,10.5,930,74,24.0,15,2.6,8.0,0.9,DFX,High,20.4,Good
+112,34,Female,Urban,Postgraduate,"60,000",15.0,,20.0,Minor,No,,13.9,160,87,30.0,10,0.9,1.0,0.0,,,25.6,Good
+113,25,Male,Rural,Graduate,"35,000",55.0,Mild,7.2,Intermedia,No,Fertility issues,10.1,950,71,22.0,16,2.5,7.0,1.0,DFP,Medium,21.3,Bad
+114,36,Female,Urban,Postgraduate,"65,000",18.0,,18.0,Minor,No,,14.2,140,88,31.0,9,0.8,2.0,0.0,,,26.4,Good
+115,24,Male,Rural,Secondary,"20,000",60.0,Moderate,6.3,Intermedia,Yes,Bone deformity,10.4,960,68,21.0,18,2.9,9.0,1.1,DFX,High,19.5,Bad
+116,27,Female,Urban,Secondary,"45,000",17.0,Mild,5.8,Intermedia,No,Menstrual irregularities,10.6,920,75,26.0,14,2.2,6.0,0.8,DFP,Medium,20.9,Bad
+117,12,Male,Rural,Secondary,"20,000",85.0,Moderate,3.9,Major,Yes,Liver damage,6.0,3500,59,15.0,30,9.3,37.0,4.5,DFX + DFP,Medium,12.5,Bad
+118,16,Male,Urban,Secondary,"30,000",22.0,Mild,5.3,Intermedia,No,,9.7,1100,70,23.0,17,3.8,10.0,1.3,DFP,Medium,18.7,Good
+119,8,Male,Urban,Primary,"20,000",40.0,Moderate,3.0,Major,No,Hepatomegaly,6.8,3100,63,18.0,27,9.5,34.0,4.1,DFX,Medium,13.0,Bad
+120,10,Female,Rural,Secondary,"25,000",90.0,Moderate,4.2,Major,Yes,Endocrine issues,5.9,3400,58,14.0,31,9.0,36.0,4.7,DFX + DFP,Medium,12.3,Bad
+121,17,Male,Urban,Secondary,"25,000",30.0,Mild,6.0,Intermedia,No,,9.6,980,71,22.0,16,3.6,11.0,1.4,DFP,Medium,19.1,Good
+122,23,Female,Urban,Graduate,"40,000",18.0,,5.9,Intermedia,No,Osteoporosis,10.1,920,76,25.0,13,2.7,7.0,1.0,DFX,High,21.7,Good
+123,38,Male,Urban,Postgraduate,"55,000",12.0,,22.0,Minor,No,,13.7,135,86,29.0,9,0.7,2.0,0.0,,,25.1,Good
+124,28,Female,Rural,Graduate,"30,000",60.0,Mild,7.4,Intermedia,No,Irregular menstruation,10.2,910,72,23.0,15,2.3,6.0,1.1,DFP,Medium,20.1,Bad
+125,22,Female,Rural,Secondary,"40,000",70.0,Moderate,6.7,Intermedia,Yes,Skeletal issues,10.3,940,70,22.0,17,2.8,9.0,1.1,DFX,High,18.8,Bad
+126,26,Male,Urban,Graduate,"45,000",20.0,Mild,6.0,Intermedia,No,Hormonal disorder,10.5,890,74,26.0,14,2.1,8.0,0.8,DFP,Medium,21.4,Bad
+127,31,Male,Urban,Graduate,"60,000",10.0,,17.0,Minor,No,,14.1,145,89,32.0,8,0.6,1.0,0.0,,,26.8,Good
+128,22,Male,Rural,Secondary,"20,000",65.0,Moderate,6.2,Intermedia,Yes,Bone deformity,10.4,940,68,21.0,17,2.8,10.0,1.1,DFX,High,18.6,Bad
+129,29,Female,Urban,Graduate,"45,000",16.0,Mild,5.7,Intermedia,No,Hormonal imbalance,10.7,880,75,26.0,13,2.3,6.0,0.9,DFP,Medium,21.0,Bad
+130,4,Male,Rural,,"30,000",95.0,High,1.1,Major,Yes,Growth delay,5.1,4200,55,13.0,35,12.8,45.0,5.6,DFX + DFP,Low,10.4,Bad
+131,7,Female,Urban,Primary,"20,000",30.0,Moderate,2.5,Major,No,,6.6,3100,60,15.0,28,9.4,33.0,3.9,DFX,Medium,13.4,Bad
+132,9,Male,Rural,Primary,"35,000",85.0,Moderate,3.7,Major,Yes,Liver damage,5.8,3600,58,14.0,32,9.1,39.0,4.8,DFX + DFP,Medium,12.1,Bad
+133,19,Female,Urban,Secondary,"30,000",20.0,Mild,5.6,Intermedia,No,,9.8,1000,70,23.0,18,3.4,12.0,1.2,DFP,Medium,19.3,Good
+134,24,Female,Urban,Graduate,"40,000",14.0,,6.0,Intermedia,No,Mild joint pain,10.3,910,74,25.0,14,2.9,9.0,1.0,DFX,High,21.2,Good
+135,33,Female,Urban,Graduate,"55,000",120.0,,21.0,Minor,No,,14.0,150,88,31.0,9,0.9,2.0,0.0,,,25.7,Good
+136,27,Male,Rural,Graduate,"30,000",50.0,Mild,7.1,Intermedia,Yes,Fertility concerns,10.0,970,71,22.0,16,2.7,7.0,1.1,DFP,Medium,20.5,Bad
+137,36,Female,Urban,Graduate,"65,000",10.0,,17.0,Minor,No,,14.3,120,89,33.0,8,0.6,1.0,0.0,,,27.0,Good
+138,14,Female,Rural,Secondary,"25,000",70.0,Moderate,4.1,Major,Yes,Fatigue,5.9,3500,59,14.0,29,8.5,35.0,4.6,DFX + DFP,Medium,11.9,Bad
+139,18,Male,Urban,Graduate,"30,000",22.0,Mild,6.5,Intermedia,No,,9.9,950,69,22.0,17,3.3,10.0,1.3,DFP,High,20.4,Good
+140,25,Female,Urban,Graduate,"40,000",18.0,,6.9,Intermedia,No,Mild bone pain,10.4,890,73,24.0,15,2.6,8.0,1.0,DFX,High,21.6,Good
+141,30,Male,Urban,Secondary,"55,000",100.0,,19.0,Minor,No,,14.0,120,87,31.0,9,0.8,2.0,0.0,,,24.7,Good
+142,34,Female,Rural,Graduate,"25,000",45.0,Mild,7.2,Intermedia,Yes,Irregular menstruation,10.1,920,72,22.0,16,2.4,7.0,1.1,DFP,Medium,20.9,Bad
+143,40,Male,Urban,Graduate,"60,000",12.0,,21.0,Minor,No,,14.2,130,89,32.0,8,0.6,1.0,0.0,,,26.5,Good
+144,23,Female,Rural,Secondary,"20,000",60.0,Moderate,5.8,Intermedia,Yes,Skeletal abGoodities,10.5,910,68,21.0,18,2.7,9.0,1.0,DFX,High,18.3,Bad
+145,28,Male,Urban,Graduate,"45,000",20.0,Mild,5.5,Intermedia,No,Fertility problems,10.8,870,74,25.0,14,2.2,6.0,0.9,DFP,Medium,21.1,Bad
+146,6,Female,Rural,Primary,"20,000",80.0,High,1.5,Major,Yes,Stunted growth,5.4,4100,57,12.0,33,11.9,41.0,5.0,DFX + DFP,Low,10.1,Bad
+147,11,Male,Urban,Secondary,"25,000",35.0,Moderate,3.8,Major,No,Endocrine issues,6.3,3200,61,16.0,26,8.8,30.0,3.8,DFX,Medium,13.7,Bad
+148,31,Female,Urban,Primary,"60,000",10.0,,20.0,Minor,No,,14.1,110,88,32.0,9,0.7,2.0,0.0,,,25.3,Good
+149,35,Male,Rural,Graduate,"30,000",48.0,Mild,7.0,Intermedia,Yes,Skeletal issues,10.2,980,71,22.0,17,2.6,8.0,1.1,DFP,Medium,20.1,Bad
+150,38,Female,Urban,Postgraduate,"60,000",14.0,,18.0,Minor,No,,14.4,140,89,34.0,8,0.5,1.0,0.0,,,26.8,Good
+151,27,Female,Urban,Graduate,"45,000",18.0,Mild,5.6,Intermedia,No,Hormonal imbalance,10.8,860,75,25.0,13,2.1,6.0,0.9,DFP,Medium,21.0,Bad
+152,5,Male,Rural,,"15,000",90.0,High,1.0,Major,Yes,Growth delay,5.2,4300,54,12.0,34,12.5,44.0,5.5,DFX + DFP,Low,10.0,Bad
+153,8,Female,Urban,Primary,"20,000",28.0,Moderate,2.6,Major,No,Fatigue,6.7,3000,61,15.0,27,8.7,31.0,4.2,,Medium,13.0,Bad
+154,13,Male,Rural,Secondary,"20,000",75.0,Moderate,3.9,Major,Yes,Heart murmur,6.1,3500,58,14.0,30,8.9,36.0,4.7,DFX + DFP,Medium,11.7,Bad
+155,17,Female,Urban,Secondary,"25,000",20.0,Mild,6.1,Intermedia,No,,10.0,950,70,23.0,19,3.2,11.0,1.2,DFP,High,19.6,Good
+156,26,Male,Urban,Graduate,"45,000",16.0,,6.3,Intermedia,No,Fertility concern,10.5,870,73,24.0,14,2.5,7.0,1.0,DFX,High,21.4,Good
+157,15,Male,Rural,Secondary,"20,000",70.0,Moderate,3.5,Major,Yes,Delayed puberty,5.8,3600,59,14.0,30,9.2,34.0,4.8,DFX + DFP,Medium,11.5,Bad
+158,19,Female,Urban,Secondary,"30,000",25.0,Mild,6.4,Intermedia,No,,9.8,970,71,23.0,18,3.0,12.0,1.3,DFP,High,19.8,Good
+159,24,Male,Urban,Graduate,"45,000",17.0,,6.0,Intermedia,No,Fertility issues,10.2,890,74,25.0,15,2.3,9.0,1.0,DFX,High,21.7,Good
+160,32,Female,Urban,Postgraduate,"60,000",12.0,,18.0,Minor,No,,14.2,105,87,31.0,10,0.8,2.0,0.0,,,25.1,Good
+161,36,Male,Rural,Graduate,"30,000",50.0,Mild,7.4,Intermedia,Yes,Joint deformities,10.0,940,72,21.0,16,2.5,8.0,1.1,DFP,Medium,20.2,Bad
+162,40,Female,Urban,Postgraduate,"65,000",10.0,,21.0,Minor,No,,14.5,125,90,34.0,8,0.6,1.0,0.0,,,26.3,Good
+163,22,Male,Rural,Secondary,"20,000",65.0,Moderate,5.5,Intermedia,Yes,Mild liver dysfunction,10.6,930,68,20.0,19,2.8,11.0,1.0,DFX,High,18.9,Bad
+164,9,Female,Urban,Primary,"25,000",40.0,Moderate,2.8,Major,No,Weakness,6.5,3100,60,15.0,28,9.1,29.0,4.0,DFX,Medium,12.6,Bad
+165,30,Male,Urban,Primary,"55,000",14.0,,19.0,Minor,No,,14.2,115,88,33.0,9,0.9,2.0,0.0,,,25.6,Good
+166,34,Male,Rural,Graduate,"30,000",60.0,Mild,7.2,Intermedia,Yes,Skeletal problems,10.1,930,71,21.0,18,2.7,8.0,1.2,DFP,Medium,20.0,Bad
+167,39,Male,Urban,Postgraduate,"60,000",12.0,,20.0,Minor,No,,14.3,130,89,34.0,8,0.7,1.0,0.0,,,26.5,Good
+168,21,Female,Rural,Secondary,"20,000",66.0,Moderate,5.6,Intermedia,Yes,Hormonal imbalance,10.7,870,69,20.0,20,3.0,11.0,1.1,DFX,High,19.2,Bad
+169,28,Male,Urban,Secondary,"45,000",16.0,Mild,5.9,Intermedia,No,Thyroid issue,11.0,880,76,26.0,14,2.2,6.0,0.8,DFP,Medium,21.3,Bad
+170,10,Male,Urban,Primary,"20,000",25.0,Moderate,2.5,Major,No,Bone deformities,6.6,3200,62,16.0,26,9.8,32.0,4.5,DFX,Medium,12.8,Bad
+171,12,Female,Rural,Primary,"15,000",70.0,Moderate,4.0,Major,Yes,Growth delay,6.0,3600,60,15.0,29,9.5,36.0,4.6,DFX + DFP,Medium,11.4,Bad
+172,16,Male,Urban,Secondary,"25,000",20.0,Mild,6.2,Intermedia,No,,9.9,940,70,22.0,17,3.1,10.0,1.4,DFP,High,20.1,Good
+173,23,Female,Urban,Graduate,"40,000",18.0,,5.7,Intermedia,No,Fertility concern,10.3,910,73,24.0,16,2.4,9.0,1.0,,High,21.5,Good
+174,37,Female,Rural,Graduate,"30,000",58.0,Mild,7.0,Intermedia,Yes,Weak bones,10.2,910,72,21.0,17,2.9,9.0,1.1,DFP,Medium,20.3,Bad
+175,43,Male,Urban,Secondary,"65,000",10.0,,21.0,Minor,No,,14.4,135,89,34.0,8,0.7,1.0,0.0,,,27.1,Good
+176,20,Female,Rural,Secondary,"20,000",63.0,Moderate,5.9,Intermedia,Yes,Menstrual irregularity,10.8,850,70,19.0,19,3.2,12.0,1.0,DFX,High,18.7,Bad
+177,27,Male,Urban,Graduate,"45,000",14.0,Mild,5.6,Intermedia,No,Hypothyroidism,11.1,880,76,26.0,14,2.3,7.0,0.9,DFP,Medium,21.6,Bad
+178,8,Female,Rural,Primary,"20,000",75.0,High,1.5,Major,Yes,Growth delay,5.4,4400,55,13.0,32,11.5,42.0,5.2,DFX + DFP,Low,10.0,Bad
+179,11,Male,Urban,Primary,"20,000",30.0,Moderate,2.2,Major,No,Bone pain,6.2,3000,61,16.0,27,10.1,31.0,4.2,DFX,Medium,13.2,Bad
+180,14,Female,Rural,Secondary,"20,000",65.0,Moderate,3.8,Major,Yes,Fatigue,5.9,3800,59,15.0,28,10.8,35.0,4.7,DFX + DFP,Medium,11.1,Bad
+181,18,Male,Urban,Secondary,"25,000",22.0,Mild,6.0,Intermedia,No,,9.7,980,71,22.0,18,3.0,10.0,1.2,DFP,High,20.5,Good
+182,25,Female,Urban,Graduate,"45,000",16.0,,5.4,Intermedia,No,Fertility issue,10.4,920,74,24.0,16,2.5,8.0,1.0,DFX,High,21.9,Good
+183,31,Male,Urban,Graduate,"50,000",120.0,,18.5,Minor,No,,13.8,120,85,32.0,9,0.8,2.0,0.0,,,24.8,Good
+184,19,Male,Rural,Secondary,"20,000",65.0,Moderate,6.0,Intermedia,Yes,,10.9,845,70,19.0,20,3.3,13.0,1.0,DFX,High,18.5,Bad
+185,26,Male,Urban,Graduate,"45,000",13.0,Mild,5.2,Intermedia,No,Hypothyroidism,11.2,890,77,27.0,14,2.4,6.0,0.9,DFP,Medium,21.7,Bad
+186,7,Female,Rural,Primary,"25,000",85.0,High,1.0,Major,Yes,Bone pain,5.3,4600,54,12.0,33,12.8,44.0,5.8,DFX + DFP,Low,10.1,Bad
+187,9,Male,Urban,Primary,"30,000",28.0,Moderate,2.0,Major,No,Growth delay,6.4,3050,60,16.0,25,9.9,30.0,4.7,DFX,Medium,12.9,Bad
+188,13,Female,Rural,Secondary,"20,000",72.0,Moderate,3.5,Major,Yes,Liver issues,5.9,3700,58,14.0,30,10.5,34.0,4.9,DFX + DFP,Medium,11.6,Bad
+189,15,Male,Urban,Secondary,"25,000",18.0,Mild,5.5,Intermedia,No,,9.8,960,72,23.0,17,3.2,11.0,1.1,DFP,High,20.4,Good
+190,22,Female,Urban,Graduate,"40,000",15.0,,5.1,Intermedia,No,Hormonal imbalance,10.5,890,75,25.0,15,2.6,9.0,1.0,DFX,High,21.2,Good
+191,32,Male,Urban,Graduate,"55,000",12.0,,19.5,Minor,No,,14.1,110,86,32.0,9,0.9,2.0,0.0,,,25.3,Good
+192,35,Female,Rural,Graduate,"30,000",60.0,Mild,6.5,Intermedia,Yes,Osteoporosis,10.0,920,71,20.0,18,3.1,10.0,1.2,DFP,Medium,19.8,Bad
+193,42,Male,Urban,Postgraduate,"65,000",10.0,,20.0,Minor,No,,14.5,125,88,33.0,8,0.6,1.0,0.0,,,27.0,Good
+194,34,Male,Rural,Graduate,"30,000",60.0,Mild,6.3,Intermedia,Yes,Osteoporosis,10.1,925,71,21.0,17,3.0,11.0,1.2,DFP,Medium,20.1,Bad
+195,40,Female,Urban,Postgraduate,"65,000",9.0,,19.8,Minor,No,,14.6,130,88,33.0,8,0.7,1.0,0.0,,,27.2,Good
+196,21,Male,Rural,Secondary,"20,000",68.0,Moderate,6.2,Intermedia,Yes,,10.7,855,69,20.0,20,3.5,13.0,1.0,DFX,High,18.9,Bad
+197,28,Female,Urban,Graduate,"45,000",12.0,Mild,5.5,Intermedia,No,Hypothyroidism,11.3,895,76,27.0,15,2.5,7.0,1.0,DFP,Medium,21.8,Bad
+198,10,Female,Urban,Primary,"25,000",25.0,Moderate,2.4,Major,No,Growth delay,6.3,3100,61,16.0,26,10.2,32.0,4.5,DFX,Medium,12.7,Bad
+199,12,Male,Rural,Secondary,"20,000",70.0,Moderate,3.7,Major,Yes,Fatigue,6.0,3600,57,15.0,29,11.0,36.0,5.0,DFX + DFP,Medium,11.4,Bad
+200,16,Female,Urban,Secondary,"25,000",20.0,Mild,5.7,Intermedia,No,,9.9,950,70,22.0,18,3.3,12.0,1.3,DFP,High,20.7,Good
+201,23,Male,Urban,Graduate,"40,000",14.0,,4.8,Intermedia,No,Hormonal imbalance,10.6,900,75,24.0,15,2.7,8.0,1.1,DFX,High,21.5,Good
+202,29,Female,Urban,Postgraduate,"55,000",11.0,,18.0,Minor,No,,13.9,115,85,31.0,9,1.0,2.0,0.0,,,25.7,Good
+203,14,Female,Urban,Secondary,"25,000",22.0,Mild,5.6,Intermedia,No,,9.7,920,71,21.0,19,3.4,12.0,1.4,DFP,High,20.5,Good
+204,24,Male,Urban,Graduate,"45,000",16.0,,4.7,Intermedia,No,Hormonal imbalance,10.8,910,74,23.0,16,2.8,9.0,1.1,DFX,High,21.4,Good
+205,31,Female,Urban,Postgraduate,"60,000",10.0,,17.8,Minor,No,,14.0,120,86,31.0,10,1.1,2.0,0.0,,,25.9,Good
+206,33,Male,Rural,Graduate,"30,000",65.0,Mild,6.4,Intermedia,Yes,Osteoporosis,10.2,930,70,22.0,18,3.2,11.0,1.3,DFP,Medium,20.0,Bad
+207,41,Female,Urban,Postgraduate,"65,000",8.0,,19.9,Minor,No,,14.7,135,89,34.0,7,0.7,1.0,0.0,,,27.5,Good
+208,20,Male,Rural,Secondary,"20,000",70.0,Moderate,6.1,Intermedia,Yes,,10.6,860,68,21.0,21,3.6,14.0,1.1,DFX,High,18.7,Bad
+209,8,Female,Urban,Primary,"20,000",30.0,Moderate,2.2,Major,No,Growth delay,6.2,3200,60,15.0,27,10.0,33.0,4.6,DFX,Medium,12.5,Bad
+210,11,Male,Rural,Secondary,"20,000",68.0,Moderate,3.8,Major,Yes,Fatigue,6.1,3550,56,14.0,28,11.2,35.0,5.1,DFX + DFP,Medium,11.3,Bad
+211,22,Male,Urban,Graduate,"40,000",15.0,,4.9,Intermedia,No,Hormonal imbalance,10.4,910,73,23.0,16,2.9,9.0,1.0,DFX,High,22.0,Good
+212,30,Male,Urban,Postgraduate,"60,000",12.0,,17.5,Minor,No,,14.2,125,87,32.0,10,1.1,2.0,0.0,,,26.3,Good
+213,35,Female,Rural,Graduate,"30,000",60.0,Mild,6.6,Intermedia,Yes,Osteoporosis,10.0,940,69,21.0,19,3.1,11.0,1.2,DFP,Medium,19.8,Bad
+214,39,Male,Urban,Postgraduate,"65,000",10.0,,19.7,Minor,No,,14.8,140,90,34.0,8,0.6,1.0,0.0,,,27.8,Good
+215,19,Female,Rural,Secondary,"20,000",65.0,Moderate,6.3,Intermedia,Yes,Menstrual irregularity,10.5,870,67,20.0,20,3.4,15.0,1.2,DFX,High,18.5,Bad
+216,9,Male,Urban,Primary,"20,000",28.0,Moderate,2.7,Major,No,Growth delay,6.5,3000,62,16.0,25,9.8,30.0,4.2,DFX,Medium,13.3,Bad
+217,13,Female,Rural,Secondary,"20,000",72.0,Moderate,4.0,Major,Yes,Fatigue,6.0,3700,58,14.0,30,11.3,34.0,5.2,DFX + DFP,Medium,11.8,Bad
+218,15,Male,Urban,Secondary,"25,000",18.0,Mild,5.8,Intermedia,No,,9.8,890,70,22.0,17,3.2,13.0,1.4,DFP,High,21.1,Good
+219,16,Female,Urban,Secondary,"25,000",20.0,Mild,6.0,Intermedia,No,,9.9,900,69,21.0,18,3.3,12.0,1.3,,High,21.3,Good
+220,23,Male,Urban,Graduate,"40,000",14.0,,5.0,Intermedia,No,Hormonal imbalance,10.5,920,72,23.0,15,2.7,10.0,1.0,DFX,High,22.2,Good
+221,28,Female,Urban,Secondary,"60,000",11.0,,18.0,Minor,No,,14.3,130,88,33.0,9,1.0,2.0,0.0,,,26.8,Good
+222,34,Male,Rural,Graduate,"30,000",62.0,Mild,7.0,Intermedia,Yes,Osteoporosis,10.1,950,68,22.0,20,3.3,13.0,1.2,DFP,Medium,20.5,Bad
+223,38,Female,Urban,Postgraduate,"65,000",10.0,,20.0,Minor,No,,14.9,145,91,35.0,7,0.7,1.0,0.0,,,28.0,Good
+224,21,Male,Rural,Secondary,"20,000",68.0,Moderate,6.5,Intermedia,Yes,,10.7,880,66,20.0,22,3.5,14.0,1.2,DFX,High,19.0,Bad
+225,25,Female,Urban,Graduate,"45,000",12.0,Mild,6.0,Intermedia,No,Hypothyroidism,11.2,900,75,27.0,16,2.8,9.0,1.0,DFP,Medium,21.8,Bad
+226,8,Female,Rural,Primary,"25,000",80.0,High,1.3,Major,Yes,Bone pain,5.1,4500,55,13.0,33,12.5,42.0,5.5,DFX + DFP,Low,10.3,Bad
+227,11,Male,Urban,Primary,"20,000",25.0,Moderate,2.9,Major,No,Growth delay,6.7,3200,63,17.0,27,10.0,31.0,4.3,DFX,Medium,14.0,Bad
+228,14,Female,Rural,Secondary,"15,000",75.0,Moderate,4.5,Major,Yes,Fatigue,6.2,3800,59,15.0,29,11.1,35.0,5.1,DFX + DFP,Medium,12.0,Bad
+229,17,Male,Urban,Secondary,"25,000",22.0,Mild,5.9,Intermedia,No,,9.7,880,71,23.0,17,3.1,14.0,1.5,DFP,High,20.8,Good
+230,24,Female,Urban,Graduate,"40,000",13.0,,5.1,Intermedia,No,Hormonal imbalance,10.3,920,73,24.0,16,2.8,9.0,1.1,DFX,High,22.5,Good
+231,31,Male,Urban,Postgraduate,"60,000",10.0,,17.8,Minor,No,,14.1,135,89,33.0,8,1.0,2.0,0.0,,,26.7,Good
+232,36,Male,Rural,Graduate,"25,000",60.0,Mild,6.9,Intermedia,Yes,Osteoporosis,10.2,960,68,21.0,20,3.2,12.0,1.3,DFP,Medium,20.0,Bad
+233,40,Male,Urban,Secondary,"65,000",11.0,,20.1,Minor,No,,15.0,150,90,34.0,7,0.8,1.0,0.0,,,27.5,Good
+234,20,Female,Rural,Secondary,"20,000",70.0,Moderate,6.7,Intermedia,Yes,Menstrual irregularity,10.6,890,67,22.0,21,3.6,13.0,1.3,DFX,High,18.3,Bad
+235,27,Male,Urban,Graduate,"45,000",14.0,Mild,5.8,Intermedia,No,Hypothyroidism,11.0,910,74,25.0,15,2.6,8.0,1.0,DFP,Medium,21.5,Bad
+236,33,Male,Rural,Graduate,"30,000",55.0,Mild,7.2,Intermedia,Yes,Osteoporosis,10.3,970,67,21.0,19,3.5,12.0,1.4,DFP,Medium,20.7,Bad
+237,39,Female,Urban,Postgraduate,"65,000",8.0,,21.5,Minor,No,,15.2,155,92,35.0,6,0.6,1.0,0.0,,,28.3,Good
+238,19,Male,Rural,Secondary,"20,000",72.0,Moderate,6.8,Intermedia,Yes,,10.9,900,65,22.0,20,3.8,14.0,1.5,DFX,High,18.7,Bad
+239,26,Female,Urban,Graduate,"45,000",13.0,Mild,5.6,Intermedia,No,Hypothyroidism,11.3,920,75,26.0,16,2.7,9.0,1.1,DFP,Medium,21.9,Bad
+240,9,Female,Urban,Primary,"20,000",30.0,Moderate,2.5,Major,No,Growth delay,6.5,3200,60,16.0,27,10.5,33.0,4.8,DFX,Medium,13.5,Bad
+241,13,Male,Rural,Secondary,"20,000",65.0,Moderate,3.8,Major,Yes,Fatigue,6.0,3700,58,15.0,30,11.3,38.0,5.3,DFX + DFP,Medium,11.7,Bad
+242,15,Female,Urban,Secondary,"25,000",18.0,Mild,6.3,Intermedia,No,,9.6,870,70,22.0,16,3.0,13.0,1.4,DFP,High,21.0,Good
+243,22,Male,Urban,Graduate,"45,000",12.0,,4.8,Intermedia,No,Hormonal imbalance,10.6,930,74,25.0,15,2.9,10.0,1.2,DFX,High,22.8,Good
+244,29,Female,Urban,Postgraduate,"65,000",9.0,,19.2,Minor,No,,14.5,140,90,34.0,7,0.9,2.0,0.0,,,27.2,Good
+245,10,Male,Urban,Primary,"25,000",20.0,Moderate,3.0,Major,No,Growth delay,6.8,3150,62,17.0,26,9.8,30.0,4.2,DFX,Medium,14.3,Bad
+246,13,Female,Rural,Secondary,"20,000",70.0,Moderate,4.6,Major,Yes,Fatigue,6.3,3750,59,14.0,28,11.2,36.0,5.0,DFX + DFP,Medium,12.1,Bad
+247,16,Male,Urban,Secondary,"25,000",15.0,Mild,6.0,Intermedia,No,,9.8,875,69,22.0,17,3.3,15.0,1.6,DFP,High,20.5,Good
+248,38,Male,Urban,Postgraduate,"65,000",9.0,,21.0,Minor,No,,15.1,160,91,34.0,7,0.7,2.0,0.0,,,28.1,Good
+249,21,Female,Rural,Secondary,"20,000",75.0,Moderate,6.9,Intermedia,Yes,Menstrual irregularity,10.8,895,64,23.0,20,3.7,14.0,1.4,DFX,High,18.5,Bad
+250,25,Male,Urban,Graduate,"45,000",14.0,Mild,5.7,Intermedia,No,Hypothyroidism,11.1,915,76,26.0,15,2.8,9.0,1.1,DFP,Medium,21.7,Bad
+251,23,Female,Urban,Graduate,"40,000",12.0,,5.2,Intermedia,No,Hormonal imbalance,10.5,925,75,25.0,14,2.7,8.0,1.0,DFX,High,22.3,Good
+252,28,Male,Urban,Secondary,"60,000",10.0,,18.5,Minor,No,,14.3,145,89,33.0,8,1.1,3.0,0.0,,,27.4,Good
+253,35,Female,Rural,Graduate,"30,000",60.0,Mild,7.0,Intermedia,Yes,Osteoporosis,10.0,960,66,21.0,19,3.1,13.0,1.3,DFP,Medium,20.1,Bad
+254,8,Male,Urban,Primary,"20,000",25.0,Moderate,2.1,Major,No,Growth delay,6.4,3100,60,16.0,27,10.0,34.0,4.5,DFX,Medium,13.2,Bad
+255,12,Female,Rural,Secondary,"20,000",68.0,Moderate,3.5,Major,Yes,Fatigue,6.1,3600,57,15.0,29,11.0,39.0,5.2,DFX + DFP,Medium,11.4,Bad
+256,14,Male,Urban,Secondary,"25,000",17.0,Mild,5.9,Intermedia,No,,9.7,890,71,23.0,18,3.2,12.0,1.5,DFP,High,20.8,Good
+257,24,Female,Urban,Graduate,"45,000",100.0,,4.9,Intermedia,No,Hormonal imbalance,10.4,910,74,25.0,15,2.5,10.0,1.0,,High,21.8,Good
+258,31,Male,Urban,Graduate,"60,000",8.0,,18.8,Minor,No,,14.6,150,91,34.0,7,1.0,2.0,0.0,,,26.9,Good
+259,36,Female,Rural,Graduate,"25,000",58.0,Mild,7.5,Intermedia,Yes,Osteoporosis,10.2,950,65,22.0,20,3.6,14.0,1.3,DFP,Medium,20.0,Bad
+260,40,Male,Urban,Secondary,"65,000",7.0,,22.0,Minor,No,,15.3,135,93,35.0,6,0.5,1.0,0.0,,,28.5,Good
+261,20,Female,Rural,Secondary,"20,000",74.0,Moderate,6.7,Intermedia,Yes,Menstrual irregularity,11.0,910,63,21.0,19,3.9,13.0,1.2,DFX,High,18.3,Bad
+262,30,Male,Urban,Primary,"65,000",9.0,,19.1,Minor,No,,14.9,160,89,33.0,7,1.2,3.0,0.0,,,27.8,Good
+263,34,Female,Rural,Graduate,"30,000",55.0,Mild,8.2,Intermedia,Yes,Weakness,10.2,935,65,22.0,21,3.3,15.0,1.3,DFP,Medium,20.3,Bad
+264,37,Male,Urban,Graduate,"70,000",6.0,,21.5,Minor,No,,15.5,140,92,36.0,6,0.8,1.0,0.0,,,29.3,Good
+265,22,Male,Rural,Secondary,"20,000",70.0,Moderate,6.4,Intermedia,No,,11.0,905,64,21.0,20,3.7,13.0,1.3,DFX,High,18.1,Bad
+266,28,Male,Urban,Graduate,"45,000",15.0,Mild,5.9,Intermedia,No,Hypothyroidism,11.3,925,76,26.0,17,2.8,10.0,1.2,DFP,Medium,22.2,Bad
+267,11,Female,Urban,Secondary,"20,000",60.0,Moderate,3.7,Major,Yes,Liver enlargement,6.2,3950,58,14.0,29,11.1,35.0,5.2,DFX + DFP,Medium,11.2,Bad
+268,17,Male,Rural,Secondary,"25,000",65.0,Mild,6.3,Intermedia,No,,10.1,870,67,21.0,19,3.5,14.0,1.6,DFP,High,19.7,Good
+269,26,Female,Urban,Graduate,"45,000",12.0,,4.5,Intermedia,Yes,Endocrine disorder,10.6,915,72,24.0,16,2.9,11.0,1.2,DFX,High,21.4,Bad
+270,21,Female,Rural,Secondary,"20,000",75.0,Moderate,6.2,Intermedia,No,Menstrual irregularity,10.9,910,63,20.0,21,3.5,12.0,1.4,DFX,High,18.2,Bad
+271,26,Male,Urban,Graduate,"50,000",12.0,Mild,5.5,Intermedia,No,Endocrine issue,11.1,935,75,26.0,16,2.9,11.0,1.2,DFP,Medium,22.3,Bad
+272,13,Female,Urban,Secondary,"20,000",55.0,Moderate,3.1,Major,Yes,Liver complications,6.0,3700,57,14.0,28,11.5,36.0,5.1,DFX + DFP,Medium,11.5,Bad
+273,16,Male,Rural,Secondary,"25,000",70.0,Mild,6.1,Intermedia,No,,10.0,890,68,22.0,18,3.8,14.0,1.4,DFP,High,20.5,Good
+274,25,Female,Urban,Graduate,"45,000",14.0,,5.1,Intermedia,Yes,Hormonal imbalance,10.3,920,70,23.0,17,2.7,11.0,1.1,DFX,High,21.9,Good
+275,29,Male,Urban,Graduate,"65,000",8.0,,18.6,Minor,No,,14.8,170,90,34.0,6,1.3,2.0,0.0,,,26.5,Good
+276,33,Female,Rural,Graduate,"30,000",62.0,Mild,7.2,Intermedia,Yes,Weak bones,10.1,940,66,21.0,20,3.1,15.0,1.3,DFP,Medium,19.6,Bad
+277,38,Male,Urban,Postgraduate,"70,000",7.0,,22.7,Minor,No,,15.7,150,93,36.0,6,0.9,1.0,0.0,,,28.8,Good
+278,40,Female,Urban,Postgraduate,"70,000",60.0,,24.5,Minor,No,,15.9,135,92,36.0,6,0.9,1.0,0.0,,,27.5,Good
+279,23,Male,Rural,Secondary,"20,000",80.0,Moderate,6.1,Intermedia,No,Hormonal imbalance,10.8,910,64,20.0,21,3.4,12.0,1.3,DFP,High,18.7,Bad
+280,31,Female,Urban,Graduate,"50,000",20.0,Mild,5.3,Intermedia,No,Thyroid disorder,11.2,940,75,25.0,16,2.7,10.0,1.2,DFX,Medium,21.7,Bad
+281,6,Female,Urban,,"15,000",25.0,Moderate,1.2,Major,No,Stunted growth,5.5,4100,54,12.0,32,12.0,40.0,6.2,DFX,Medium,12.7,Bad
+282,14,Male,Urban,Secondary,"25,000",50.0,Moderate,2.9,Major,Yes,Hepatomegaly,6.1,3650,58,14.0,27,10.5,37.0,4.8,DFP,Medium,13.8,Bad
+283,19,Female,Rural,Secondary,"20,000",70.0,Mild,5.7,Intermedia,No,Bone pain,10.3,880,65,20.0,20,3.9,13.0,1.6,DFX,High,19.2,Bad
+284,27,Male,Urban,Graduate,"25,000",15.0,,4.9,Intermedia,No,,11.0,920,72,23.0,17,3.0,12.0,1.2,DFP,High,22.0,Good
+285,32,Female,Urban,Secondary,"70,000",10.0,,18.1,Minor,No,,15.1,155,90,35.0,6,1.0,2.0,0.0,,,26.8,Good
+286,35,Male,Rural,Graduate,"30,000",60.0,Mild,7.5,Intermedia,Yes,Joint pain,10.6,935,66,22.0,21,3.2,14.0,1.5,DFX,Medium,20.9,Bad
+287,11,Male,Rural,Primary,"20,000",85.0,High,2.4,Major,Yes,Liver enlargement,5.8,3600,56,13.0,29,10.2,35.0,5.6,DFX + DFP,Medium,11.8,Bad
+288,17,Female,Urban,Secondary,"25,000",40.0,Mild,6.0,Intermedia,No,Menstrual issues,10.5,910,66,21.0,19,3.5,13.0,1.5,DFP,High,18.9,Bad
+289,22,Male,Rural,Graduate,"20,000",90.0,Moderate,4.5,Intermedia,No,Fatigue,10.8,890,67,22.0,18,3.3,11.0,1.3,DFX,Medium,20.5,Good
+290,28,Male,Urban,Graduate,"60,000",12.0,,19.0,Minor,No,,14.9,180,91,34.0,5,1.1,2.0,0.0,,,27.2,Good
+291,31,Male,Rural,Graduate,"30,000",55.0,Mild,8.2,Intermedia,Yes,Joint pain,10.4,930,64,19.0,20,3.6,14.0,1.4,DFP,Medium,21.0,Bad
+292,36,Female,Urban,Graduate,"70,000",7.0,,25.0,Minor,No,,15.8,130,92,36.0,6,0.8,1.0,0.0,,,26.7,Good
+293,24,Male,Urban,Graduate,"50,000",20.0,Mild,5.6,Intermedia,No,Hormonal issues,11.3,950,73,25.0,17,3.0,10.0,1.3,DFX,Medium,22.2,Bad
+294,37,Female,Rural,Graduate,"30,000",70.0,Mild,9.1,Intermedia,Yes,Fatigue,10.7,910,66,21.0,19,3.2,11.0,1.3,DFX,Medium,20.2,Bad
+295,42,Male,Urban,Graduate,"55,000",12.0,,28.0,Minor,No,,15.6,120,93,36.0,5,1.0,1.0,0.0,,,27.8,Good
+296,18,Female,Rural,Secondary,"20,000",85.0,Moderate,4.2,Intermedia,No,Menstrual disorder,10.4,940,64,20.0,21,3.3,12.0,1.4,DFP,High,19.0,Bad
+297,30,Female,Urban,Postgraduate,"50,000",18.0,Mild,5.8,Intermedia,No,Hormonal imbalance,11.1,900,71,25.0,17,2.9,10.0,1.3,DFX,Medium,22.1,Bad
+298,25,Female,Urban,Graduate,"50,000",15.0,,6.3,Intermedia,No,,10.9,920,70,23.0,18,3.1,13.0,1.3,DFX,High,21.3,Good
+299,34,Male,Urban,Postgraduate,"35,000",10.0,,22.0,Minor,No,,15.0,160,90,34.0,7,1.2,2.0,0.0,,,26.4,Good
+300,13,Female,Rural,Secondary,"20,000",65.0,High,3.2,Major,Yes,Liver issues,5.9,4000,57,13.0,30,10.8,36.0,5.3,DFP,Medium,11.9,Bad
+301,21,Male,Urban,Graduate,"35,000",35.0,Mild,5.5,Intermedia,No,Bone pain,10.6,880,67,22.0,20,3.5,14.0,1.4,DFP,High,19.5,Bad
+302,29,Female,Urban,Graduate,"60,000",10.0,,22.0,Minor,No,,15.2,150,92,34.0,6,1.0,2.0,0.0,,,26.1,Good
+303,32,Male,Rural,Graduate,"30,000",60.0,Mild,7.2,Intermedia,Yes,Joint pain,10.5,940,66,21.0,20,3.4,11.0,1.4,DFP,High,20.1,Bad
+304,35,Female,Urban,Graduate,"70,000",15.0,,26.0,Minor,No,,15.5,140,91,35.0,7,1.1,1.0,0.0,,,25.8,Good
+305,23,Male,Urban,Graduate,"45,000",20.0,Mild,4.3,Intermedia,No,Muscle fatigue,11.0,950,70,24.0,18,3.0,10.0,1.3,DFX,Medium,21.7,Bad
+306,26,Female,Rural,Secondary,"20,000",85.0,Moderate,5.9,Intermedia,Yes,Iron overload,10.8,960,69,23.0,19,3.1,11.0,1.4,DFX,High,20.4,Bad
+307,10,Male,Rural,Primary,"20,000",80.0,High,2.1,Major,Yes,Liver enlargement,5.7,3650,55,13.0,31,10.5,38.0,5.8,DFP,Medium,12.0,Bad
+308,19,Male,Rural,Graduate,"25,000",70.0,Moderate,3.7,Intermedia,Yes,Hormonal imbalance,10.7,910,69,22.0,19,3.3,12.0,1.5,DFP,Medium,19.5,Bad
+309,38,Female,Rural,Graduate,"70,000",12.0,,25.0,Minor,No,,15.7,135,92,34.0,6,1.1,1.0,0.0,,,26.5,Good
+310,17,Male,Rural,Secondary,"35,000",85.0,Moderate,4.5,Intermedia,No,Leg cramps,10.3,950,65,20.0,22,3.5,12.0,1.3,DFX,Medium,19.3,Bad
+311,20,Female,Urban,Graduate,"30,000",25.0,Mild,5.5,Intermedia,No,Irregular menstruation,10.8,890,67,21.0,20,3.6,13.0,1.5,DFX,High,19.0,Bad
+312,24,Male,Urban,Graduate,"45,000",20.0,,6.2,Intermedia,No,Muscle pain,11.0,920,68,22.0,18,3.2,11.0,1.4,DFP,High,20.8,Bad
+313,31,Male,Urban,Secondary,"65,000",10.0,,21.8,Minor,No,,15.1,145,90,35.0,7,1.0,2.0,0.0,,,25.9,Good
+314,36,Male,Rural,Graduate,"30,000",70.0,Mild,8.9,Intermedia,Yes,Joint stiffness,10.4,930,66,21.0,19,3.4,10.0,1.4,DFP,High,20.3,Bad
+315,22,Female,Rural,Graduate,"30,000",70.0,Moderate,6.4,Intermedia,Yes,Hormonal issues,10.9,915,67,22.0,20,3.1,12.0,1.4,DFP,Medium,20.2,Bad
+316,33,Male,Urban,Postgraduate,"65,000",12.0,,24.5,Minor,No,,15.3,135,91,35.0,7,1.2,2.0,0.0,,,25.7,Good
+317,37,Female,Urban,Graduate,"75,000",10.0,,27.1,Minor,No,,15.6,125,92,36.0,6,1.1,1.0,0.0,,,26.3,Good
+318,25,Male,Rural,Secondary,"20,000",90.0,Moderate,5.3,Intermedia,Yes,Leg pain,10.7,940,68,23.0,19,3.3,10.0,1.5,DFX,High,20.1,Bad
+319,30,Female,Urban,Graduate,"55,000",18.0,Mild,5.6,Intermedia,Yes,Anxiety,11.1,930,70,24.0,17,3.0,10.0,1.4,DFX,Medium,21.0,Bad
+320,40,Male,Rural,Secondary,"20,000",95.0,Mild,7.1,Intermedia,Yes,Weakness,10.5,960,67,22.0,18,3.4,11.0,1.3,DFP,Medium,19.8,Bad
+321,11,Female,Rural,Secondary,"20,000",85.0,High,2.0,Major,Yes,Poor appetite,5.8,3700,55,13.0,30,11.2,37.0,5.9,DFP,Medium,11.7,Bad
+322,18,Male,Urban,Graduate,"30,000",28.0,Mild,4.9,Intermedia,No,Bone pain,10.6,890,66,21.0,21,3.5,14.0,1.6,DFX,High,18.5,Bad
+323,10,Female,Rural,Secondary,"20,000",80.0,High,2.5,Major,Yes,Iron overload,5.7,3600,54,12.0,31,11.5,36.0,5.7,DFP,Medium,12.1,Bad
+324,17,Male,Urban,Graduate,"25,000",30.0,Mild,4.2,Intermedia,No,Muscle cramps,10.2,870,65,20.0,22,3.6,13.0,1.5,DFX,High,18.7,Bad
+325,21,Female,Urban,Graduate,"30,000",25.0,Moderate,6.3,Intermedia,Yes,Fatigue,10.8,910,66,21.0,20,3.3,11.0,1.4,DFP,Medium,19.8,Bad
+326,35,Male,Urban,Postgraduate,"60,000",15.0,,25.1,Minor,No,,15.5,130,91,34.0,6,1.1,2.0,0.0,,,25.5,Good
+327,39,Female,Rural,Graduate,"70,000",20.0,,29.3,Minor,No,,15.6,120,93,35.0,5,1.0,1.0,0.0,,,26.2,Good
+328,26,Male,Rural,Secondary,"15,000",90.0,Moderate,5.4,Intermedia,Yes,Bone pain,10.4,950,67,23.0,19,3.4,10.0,1.6,DFX,High,20.0,Bad
+329,38,Male,Rural,Graduate,"70,000",18.0,,28.8,Minor,No,,15.4,115,90,34.0,7,1.0,1.0,0.0,,,26.1,Good
+330,27,Female,Rural,Secondary,"15,000",92.0,Moderate,5.1,Intermedia,Yes,Bone pain,10.3,955,69,23.0,18,3.3,11.0,1.5,DFX,High,20.3,Bad
+331,31,Male,Urban,Graduate,"55,000",20.0,Mild,5.7,Intermedia,Yes,Anxiety,11.2,935,71,25.0,17,2.9,10.0,1.4,DFX,Medium,21.2,Bad
+332,12,Male,Rural,Secondary,"15,000",85.0,High,2.3,Major,Yes,Iron overload,5.6,3750,55,13.0,31,11.0,38.0,6.1,DFP,Medium,12.0,Bad
+333,16,Female,Urban,Graduate,"30,000",30.0,Mild,4.5,Intermedia,No,Bone pain,10.5,900,66,21.0,20,3.4,15.0,1.5,,High,18.3,Bad
+334,20,Male,Urban,Graduate,"30,000",27.0,Moderate,6.1,Intermedia,Yes,Fatigue,10.7,920,68,22.0,19,3.1,12.0,1.4,DFP,Medium,19.5,Bad
+335,34,Female,Urban,Postgraduate,"60,000",14.0,,25.7,Minor,No,,15.2,140,92,35.0,6,1.2,2.0,0.0,,,25.8,Good
+336,8,Male,Urban,Primary,"25,000",35.0,Moderate,1.5,Major,No,Growth delay,5.0,4200,50,10.0,35,13.0,40.0,7.0,DFX,Medium,10.2,Bad
+337,11,Female,Rural,Secondary,"20,000",90.0,High,2.6,Major,Yes,Iron overload,5.8,3700,53,12.0,32,12.2,37.0,6.0,DFP,Medium,12.5,Bad
+338,15,Male,Urban,Graduate,"25,000",28.0,Mild,4.0,Intermedia,No,Bone pain,10.0,890,65,19.0,21,3.8,14.0,1.7,DFX,High,18.5,Bad
+339,25,Male,Rural,Secondary,"20,000",95.0,Moderate,5.5,Intermedia,Yes,Bone pain,10.5,940,68,22.0,18,3.5,12.0,1.6,,High,20.2,Bad
+340,30,Female,Urban,Primary,"55,000",21.0,Mild,5.9,Intermedia,Yes,,11.0,910,69,24.0,17,2.8,11.0,1.4,DFX,Medium,21.7,Bad
+341,22,Female,Urban,Graduate,"30,000",24.0,Moderate,6.5,Intermedia,Yes,Fatigue,11.2,930,68,22.0,19,3.0,13.0,1.5,DFP,Medium,20.1,Bad
+342,33,Male,Urban,Postgraduate,"65,000",16.0,,26.0,Minor,No,,15.3,130,92,34.0,7,1.1,2.0,0.0,,,25.7,Good
+343,37,Female,Rural,Graduate,"70,000",19.0,,29.0,Minor,No,,15.7,125,91,33.0,6,1.0,1.0,0.0,,,26.5,Good
+344,21,Male,Urban,Graduate,"20,000",22.0,Moderate,6.2,Intermedia,Yes,Fatigue,11.0,925,69,22.0,18,3.2,13.0,1.5,DFP,Medium,19.8,Bad
+345,35,Female,Urban,Postgraduate,"60,000",15.0,,27.0,Minor,No,,15.1,130,91,34.0,7,1.0,2.0,0.0,,,25.5,Good
+346,39,Male,Rural,Graduate,"70,000",20.0,,29.5,Minor,No,,15.5,120,90,33.0,6,1.1,1.0,0.0,,,26.2,Good
+347,26,Female,Rural,Secondary,"15,000",100.0,Moderate,5.4,Intermedia,Yes,Bone pain,10.8,940,68,23.0,18,3.6,12.0,1.6,DFX,High,20.0,Bad
+348,5,Male,Rural,,"25,000",140.0,High,0.9,Major,Yes,Frequent infections,4.2,6200,48,10.0,37,15.0,50.0,8.5,DFX + DFP,Low,7.9,Bad
+349,9,Female,Urban,Primary,"20,000",40.0,Moderate,1.4,Major,No,Delayed growth,5.1,4150,51,11.0,34,13.2,42.0,7.2,DFX,Medium,10.5,Bad
+350,42,Female,Rural,Secondary,"15,000",110.0,Mild,6.5,Intermedia,Yes,Weakness,10.9,970,68,22.0,18,3.4,12.0,1.4,DFP,Medium,20.1,Bad
+351,23,Female,Urban,Graduate,"30,000",20.0,Moderate,6.8,Intermedia,Yes,Fatigue,11.4,935,69,23.0,18,3.1,13.0,1.5,DFP,Medium,20.3,Bad
+352,34,Male,Urban,Graduate,"65,000",16.0,,28.0,Minor,No,,15.4,125,92,33.0,7,1.1,2.0,0.0,,,25.8,Good
+353,38,Female,Rural,Graduate,"35,000",18.0,,30.0,Minor,No,,15.6,122,91,34.0,6,1.0,1.0,0.0,,,26.3,Good
+354,27,Male,Rural,Secondary,"15,000",95.0,Moderate,5.7,Intermedia,Yes,Bone pain,10.9,945,68,22.0,18,3.7,13.0,1.6,DFX,High,20.4,Bad
+355,40,Male,Rural,Graduate,"70,000",17.0,,30.2,Minor,No,,15.7,120,90,33.0,6,1.1,1.0,0.0,,,26.5,Good
+356,28,Female,Rural,Secondary,"15,000",90.0,Moderate,5.8,Intermedia,Yes,Bone pain,11.0,950,68,23.0,18,3.8,13.0,1.6,DFX,High,20.5,Bad
+357,34,Male,Urban,Graduate,"60,000",20.0,Mild,6.3,Intermedia,Yes,,11.4,915,70,24.0,17,3.1,12.0,1.5,DFX,Medium,22.0,Bad
+358,15,Male,Rural,Secondary,"15,000",75.0,High,2.7,Major,Yes,Iron overload,5.8,3700,55,12.0,32,11.9,39.0,6.2,DFP,Medium,12.9,Bad
+359,19,Female,Urban,Graduate,"25,000",22.0,Mild,5.2,Intermedia,No,Bone pain,10.6,920,66,22.0,19,3.7,15.0,1.7,DFX,High,18.9,Bad
+360,24,Male,Urban,Graduate,"30,000",18.0,Moderate,6.5,Intermedia,Yes,Fatigue,11.5,940,69,23.0,18,3.2,13.0,1.5,DFP,Medium,20.4,Bad
+361,32,Male,Urban,Graduate,"60,000",22.0,Mild,6.0,Intermedia,Yes,,11.5,905,71,25.0,17,3.2,13.0,1.6,DFX,Medium,22.1,Bad
+362,44,Female,Rural,Secondary,"15,000",115.0,Mild,7.2,Intermedia,Yes,Weakness,11.0,985,68,23.0,19,3.4,13.0,1.5,DFP,Medium,20.4,Bad
+363,13,Male,Rural,Secondary,"15,000",80.0,High,2.5,Major,Yes,Iron overload,5.7,3600,55,12.0,31,12.2,40.0,6.4,DFP,Medium,13.0,Bad
+364,17,Female,Urban,Graduate,"25,000",25.0,Mild,4.8,Intermedia,No,Bone pain,10.8,900,68,21.0,19,3.5,16.0,1.8,DFX,High,19.0,Bad
+365,22,Male,Urban,Graduate,"30,000",20.0,Moderate,6.7,Intermedia,Yes,Fatigue,11.7,920,70,23.0,17,3.3,14.0,1.6,DFP,Medium,20.5,Bad
+366,35,Female,Urban,Secondary,"60,000",18.0,,27.8,Minor,No,,15.1,125,92,33.0,8,1.2,2.0,0.0,,,25.6,Good
+367,14,Female,Rural,Secondary,"15,000",85.0,High,2.9,Major,Yes,Iron overload,5.9,3500,54,12.0,31,12.1,38.0,6.3,,Medium,13.3,Bad
+368,18,Male,Urban,Graduate,"25,000",30.0,Mild,5.1,Intermedia,No,Bone pain,10.9,880,67,21.0,18,3.6,15.0,1.7,DFX,High,18.7,Bad
+369,23,Female,Urban,Graduate,"30,000",18.0,Moderate,6.4,Intermedia,Yes,Fatigue,11.3,910,69,22.0,17,3.4,14.0,1.5,DFP,Medium,20.1,Bad
+370,38,Male,Urban,Postgraduate,"60,000",15.0,,29.1,Minor,No,,15.2,125,91,34.0,7,1.0,2.0,0.0,,,26.0,Good
+371,41,Female,Rural,Graduate,"70,000",20.0,,30.5,Minor,No,,15.8,110,90,33.0,6,1.2,1.0,0.0,,,25.5,Good
+372,29,Male,Rural,Secondary,"20,000",95.0,Moderate,5.9,Intermedia,Yes,Bone pain,11.4,940,68,23.0,19,3.7,13.0,1.6,DFX,High,21.0,Bad
+373,36,Female,Urban,Graduate,"60,000",17.0,,28.5,Minor,No,,15.3,120,91,33.0,8,1.1,2.0,0.0,,,25.9,Good
+374,40,Male,Rural,Graduate,"70,000",22.0,,31.0,Minor,No,,15.7,115,90,34.0,7,1.0,1.0,0.0,,,26.2,Good
+375,27,Female,Rural,Secondary,"15,000",98.0,Moderate,6.1,Intermedia,Yes,Bone pain,11.3,950,68,22.0,19,3.8,14.0,1.7,DFX,High,20.5,Bad
+376,34,Male,Urban,Graduate,"60,000",24.0,Mild,6.3,Intermedia,Yes,,11.7,900,69,23.0,17,3.3,13.0,1.6,DFX,Medium,22.0,Bad
+377,15,Male,Rural,Secondary,"15,000",90.0,High,2.7,Major,Yes,Iron overload,5.8,3600,55,12.0,30,12.4,39.0,6.6,DFP,Medium,13.5,Bad
+378,16,Female,Urban,Graduate,"25,000",28.0,Mild,5.0,Intermedia,No,Bone pain,10.7,890,66,20.0,18,3.6,15.0,1.8,DFX,High,19.2,Bad
+379,22,Female,Urban,Graduate,"30,000",18.0,Moderate,6.3,Intermedia,Yes,Fatigue,11.2,920,70,23.0,18,3.4,13.0,1.4,DFP,Medium,20.5,Bad
+380,39,Male,Urban,Graduate,"65,000",12.0,,29.0,Minor,No,,15.4,130,90,32.0,7,1.0,1.0,0.0,,,25.7,Good
+381,43,Female,Rural,Graduate,"70,000",20.0,,31.5,Minor,No,,15.6,125,91,34.0,6,1.1,1.0,0.0,,,26.1,Good
+382,30,Male,Rural,Secondary,"20,000",95.0,Moderate,6.0,Intermedia,Yes,Bone pain,11.5,940,69,22.0,18,3.6,14.0,1.5,DFX,High,21.2,Bad
+383,32,Female,Urban,Graduate,"60,000",25.0,Mild,6.1,Intermedia,Yes,,11.7,910,70,23.0,17,3.2,13.0,1.4,DFX,Medium,22.5,Bad
+384,44,Male,Rural,Secondary,"15,000",110.0,Mild,7.2,Intermedia,Yes,Weakness,11.0,970,68,21.0,18,3.5,15.0,1.4,DFP,Medium,20.2,Bad
+385,41,Male,Rural,Graduate,"65,000",20.0,,32.0,Minor,No,,15.8,110,90,34.0,7,1.0,1.0,0.0,,,26.3,Good
+386,28,Female,Rural,Secondary,"15,000",100.0,Moderate,6.3,Intermedia,Yes,Bone pain,11.2,950,68,22.0,19,3.9,15.0,1.6,DFX,High,20.7,Bad
+387,33,Male,Urban,Graduate,"60,000",23.0,Mild,6.7,Intermedia,Yes,,11.9,905,69,24.0,16,3.3,14.0,1.5,DFX,Medium,22.2,Bad
+388,14,Male,Rural,Secondary,"15,000",95.0,High,2.5,Major,Yes,Iron overload,5.9,3500,55,12.0,30,12.6,40.0,6.8,,Medium,14.0,Bad
+389,18,Female,Urban,Graduate,"25,000",30.0,Mild,4.8,Intermedia,No,Bone pain,10.9,850,65,20.0,17,3.7,16.0,1.9,DFX,High,18.8,Bad
+390,24,Male,Urban,Graduate,"25,000",22.0,Moderate,7.0,Intermedia,Yes,Fatigue,11.4,920,70,24.0,16,3.6,13.0,1.7,DFP,Medium,21.4,Bad
+391,38,Female,Urban,Postgraduate,"60,000",15.0,,30.5,Minor,No,,15.5,125,92,33.0,8,1.2,1.0,0.0,,,25.5,Good
+392,15,Male,Rural,Secondary,"15,000",85.0,High,2.8,Major,Yes,Iron overload,5.8,3600,54,12.0,31,12.5,41.0,6.9,DFP,Medium,14.2,Bad
+393,17,Female,Urban,Graduate,"25,000",28.0,Mild,4.5,Intermedia,No,Bone pain,11.0,870,66,21.0,17,3.8,15.0,1.8,DFX,High,19.0,Bad
+394,23,Male,Urban,Graduate,"25,000",20.0,Moderate,6.5,Intermedia,Yes,Fatigue,11.3,930,71,23.0,16,3.5,14.0,1.6,DFP,Medium,21.6,Bad
+395,37,Female,Urban,Graduate,"60,000",18.0,,29.8,Minor,No,,15.7,120,91,33.0,7,1.1,1.0,0.0,,,25.8,Good
+396,42,Male,Rural,Graduate,"65,000",22.0,,31.0,Minor,No,,15.9,115,89,34.0,8,1.2,1.0,0.0,,,26.4,Good
+397,29,Female,Rural,Secondary,"20,000",105.0,Moderate,6.8,Intermedia,Yes,Bone pain,11.1,940,67,22.0,19,3.7,14.0,1.7,DFX,High,20.9,Bad
+398,19,Female,Urban,Graduate,"25,000",27.0,Mild,5.0,Intermedia,No,Bone pain,10.8,860,67,20.0,17,3.9,14.0,1.7,DFX,High,18.9,Bad
+399,25,Male,Urban,Graduate,"25,000",18.0,Moderate,7.2,Intermedia,Yes,Fatigue,11.6,940,70,24.0,16,3.4,13.0,1.5,DFP,Medium,21.7,Bad
+400,40,Male,Urban,Graduate,"65,000",16.0,,30.2,Minor,No,,15.6,130,91,32.0,8,1.1,1.0,0.0,,,25.7,Good
+401,44,Male,Rural,Graduate,"70,000",21.0,,32.5,Minor,No,,15.8,120,90,33.0,7,1.2,1.0,0.0,,,26.5,Good
+402,16,Male,Rural,Secondary,"15,000",88.0,High,2.6,Major,Yes,Iron overload,5.7,3550,54,12.0,32,12.4,39.0,7.0,DFP,Medium,14.5,Bad
+403,20,Male,Urban,Graduate,"25,000",30.0,Mild,4.8,Intermedia,No,Bone pain,10.9,890,66,22.0,18,4.0,15.0,1.6,DFX,High,18.5,Bad
+404,26,Female,Urban,Graduate,"25,000",20.0,Moderate,7.0,Intermedia,Yes,Fatigue,11.7,950,69,23.0,15,3.6,14.0,1.5,DFP,Medium,21.1,Bad
+405,38,Male,Rural,Graduate,"60,000",25.0,,31.0,Minor,No,,15.5,115,90,32.0,7,1.0,1.0,0.0,,,26.2,Good
+406,43,Female,Urban,Postgraduate,"65,000",18.0,,32.8,Minor,No,,15.8,125,92,33.0,8,1.1,1.0,0.0,,,25.6,Good
+407,12,Male,Urban,Secondary,"25,000",40.0,Moderate,1.7,Major,No,Growth retardation,5.5,4200,54,11.0,33,13.7,45.0,8.0,DFX,Medium,10.6,Bad
+408,46,Male,Urban,Graduate,"65,000",15.0,,33.0,Minor,No,,15.7,130,92,34.0,7,1.2,1.0,0.0,,,26.8,Good
+409,29,Female,Rural,Secondary,"20,000",95.0,Moderate,6.4,Intermedia,Yes,Bone pain,11.1,940,67,22.0,18,3.5,15.0,1.6,DFX,High,21.3,Bad
+410,34,Male,Urban,Graduate,"60,000",22.0,Mild,7.0,Intermedia,Yes,,11.8,900,69,23.0,15,3.4,14.0,1.5,DFX,Medium,23.0,Bad
+411,48,Female,Rural,Secondary,"15,000",108.0,Mild,7.5,Intermedia,Yes,Weakness,10.7,980,66,21.0,16,3.6,13.0,1.4,DFP,Medium,20.8,Bad
+412,17,Male,Rural,Secondary,"15,000",85.0,High,2.7,Major,Yes,Iron overload,5.8,3600,54,12.0,31,12.7,41.0,7.2,,Medium,13.7,Bad
+413,21,Female,Urban,Graduate,"25,000",25.0,Mild,5.2,Intermedia,No,Bone pain,10.6,870,67,20.0,17,3.8,15.0,1.7,DFX,High,19.0,Bad
+414,27,Male,Urban,Graduate,"25,000",18.0,Moderate,7.1,Intermedia,Yes,Fatigue,11.9,920,70,23.0,16,3.3,14.0,1.5,DFP,Medium,22.0,Bad
+415,29,Female,Urban,Graduate,"25,000",19.0,Moderate,7.3,Intermedia,Yes,Fatigue,12.0,930,71,24.0,15,3.4,13.0,1.5,DFP,Medium,21.5,Bad
+416,40,Male,Rural,Graduate,"60,000",22.0,,32.0,Minor,No,,15.3,115,90,31.0,8,1.1,1.0,0.0,,,26.0,Good
+417,44,Female,Urban,Secondary,"65,000",17.0,,33.5,Minor,No,,15.6,120,91,33.0,7,1.0,1.0,0.0,,,25.8,Good
+418,30,Male,Rural,Secondary,"15,000",97.0,Moderate,6.7,Intermedia,Yes,Bone pain,11.2,930,68,23.0,17,3.6,14.0,1.5,DFX,High,21.7,Bad
+419,13,Male,Urban,Primary,"20,000",42.0,Moderate,1.8,Major,No,Growth retardation,5.4,4400,53,12.0,34,14.0,43.0,8.1,DFX,Medium,10.9,Bad
+420,19,Female,Rural,Secondary,"15,000",88.0,High,2.9,Major,Yes,Iron overload,6.0,3550,55,13.0,30,12.8,40.0,7.4,DFP,Medium,14.2,Bad
+421,23,Male,Urban,Graduate,"25,000",28.0,Mild,5.0,Intermedia,No,Bone pain,10.8,860,68,21.0,16,3.7,14.0,1.6,DFX,High,19.3,Bad
+422,12,Female,Urban,Primary,"10,000",40.0,Moderate,1.7,Major,No,Growth retardation,5.5,4350,52,11.0,33,13.8,42.0,8.0,,Medium,11.1,Bad
+423,18,Male,Rural,Secondary,"15,000",90.0,High,2.6,Major,Yes,Iron overload,6.1,3500,54,13.0,32,12.5,41.0,7.5,DFP,Medium,14.0,Bad
+424,22,Female,Urban,Graduate,"25,000",30.0,Mild,5.1,Intermedia,No,Bone pain,10.9,880,67,21.0,17,3.7,15.0,1.7,DFX,High,19.5,Bad
+425,28,Male,Urban,Graduate,"25,000",21.0,Moderate,7.0,Intermedia,Yes,Fatigue,12.2,920,70,24.0,15,3.2,14.0,1.5,DFP,Medium,21.8,Bad
+426,39,Male,Rural,Graduate,"60,000",23.0,,31.2,Minor,No,,15.6,110,90,32.0,8,1.0,1.0,0.0,,,26.3,Good
+427,45,Male,Urban,Graduate,"70,000",14.0,,33.3,Minor,No,,15.5,125,92,34.0,7,1.1,1.0,0.0,,,26.5,Good
+428,31,Female,Rural,Secondary,"20,000",100.0,Moderate,6.8,Intermedia,Yes,Bone pain,11.0,920,68,23.0,16,3.6,14.0,1.5,DFX,High,21.5,Bad
+429,8,Female,Rural,,"30,000",150.0,High,1.2,Major,Yes,Recurrent infections,4.1,7300,50,11.0,38,15.6,58.0,9.7,DFX + DFP,Low,7.9,Bad
+430,14,Male,Urban,Primary,"25,000",35.0,Moderate,1.6,Major,No,Growth retardation,5.3,4200,54,12.0,32,14.1,41.0,8.2,DFX,Medium,11.3,Bad
+431,20,Female,Rural,Secondary,"15,000",80.0,High,2.8,Major,Yes,Iron overload,6.2,3600,53,13.0,31,12.9,42.0,7.6,DFP,Medium,13.8,Bad
+432,24,Male,Urban,Graduate,"25,000",25.0,Mild,5.3,Intermedia,No,Bone pain,11.0,900,69,22.0,16,3.8,14.0,1.5,DFX,High,19.6,Bad
+433,30,Female,Urban,Graduate,"25,000",20.0,Moderate,7.5,Intermedia,Yes,Fatigue,12.1,940,71,23.0,14,3.1,12.0,1.4,DFP,Medium,21.7,Bad
+434,41,Male,Rural,Graduate,"65,000",24.0,,32.5,Minor,No,,15.5,130,91,31.0,7,1.1,1.0,0.0,,,25.7,Good
+435,46,Female,Urban,Graduate,"65,000",16.0,,34.0,Minor,No,,15.7,115,92,33.0,8,1.0,1.0,0.0,,,26.1,Good
+436,32,Male,Rural,Secondary,"20,000",95.0,Moderate,6.5,Intermedia,Yes,Bone pain,11.3,940,68,22.0,17,3.7,13.0,1.5,DFX,High,21.3,Bad
+437,37,Female,Urban,Graduate,"60,000",22.0,Mild,7.2,Intermedia,Yes,,11.8,880,69,23.0,15,3.5,13.0,1.3,DFX,Medium,22.3,Bad
+438,48,Male,Rural,Secondary,"15,000",112.0,Mild,7.9,Intermedia,Yes,Weakness,10.7,980,66,21.0,16,3.8,12.0,1.3,DFP,Medium,20.8,Bad
+439,40,Male,Rural,Graduate,"65,000",21.0,,31.5,Minor,No,,15.8,110,91,33.0,7,1.2,1.0,0.0,,,26.0,Good
+440,44,Male,Urban,Postgraduate,"65,000",15.0,,33.7,Minor,No,,15.6,120,93,32.0,8,1.1,1.0,0.0,,,26.4,Good
+441,33,Female,Rural,Secondary,"15,000",95.0,Moderate,7.0,Intermedia,Yes,Bone pain,11.1,930,69,22.0,16,3.6,13.0,1.4,DFX,High,21.2,Bad
+442,38,Male,Urban,Graduate,"60,000",20.0,Mild,7.3,Intermedia,Yes,,11.6,890,68,23.0,14,3.4,12.0,1.5,DFX,Medium,22.1,Bad
+443,19,Male,Rural,Secondary,"15,000",85.0,High,2.5,Major,Yes,Iron overload,6.3,3550,52,13.0,32,12.3,43.0,7.6,DFP,Medium,13.5,Bad
+444,23,Female,Urban,Graduate,"20,000",28.0,Mild,5.0,Intermedia,No,Bone pain,11.3,920,68,21.0,16,3.5,16.0,1.6,DFX,High,19.7,Bad
+445,29,Male,Urban,Graduate,"25,000",22.0,Moderate,7.2,Intermedia,Yes,Fatigue,12.0,900,70,24.0,15,3.3,14.0,1.5,,Medium,21.5,Bad
+446,22,Male,Urban,Graduate,"25,000",30.0,Mild,4.9,Intermedia,No,Bone pain,11.4,950,69,21.0,15,3.6,15.0,1.6,DFX,High,19.8,Bad
+447,42,Male,Rural,Graduate,"60,000",25.0,,30.8,Minor,No,,15.6,110,90,32.0,8,1.0,1.0,0.0,,,25.8,Good
+448,47,Female,Urban,Graduate,"70,000",14.0,,35.0,Minor,No,,15.8,105,92,31.0,7,1.2,1.0,0.0,,,26.3,Good
+449,34,Male,Rural,Secondary,"20,000",85.0,Moderate,6.7,Intermedia,Yes,Bone pain,11.5,920,67,21.0,16,3.4,13.0,1.5,DFX,High,21.0,Bad
+450,18,Female,Rural,Secondary,"15,000",90.0,High,2.7,Major,Yes,Iron overload,6.5,3500,52,12.0,33,12.7,44.0,7.7,DFP,Medium,13.6,Bad
+451,17,Male,Urban,Secondary,"20,000",60.0,Moderate,3.0,Major,Yes,Liver issues,6.1,3600,53,13.0,31,12.4,46.0,7.8,DFP,Medium,13.8,Bad
+452,26,Female,Urban,Graduate,"25,000",22.0,Mild,5.8,Intermedia,No,Bone/joint pain,11.0,940,68,20.0,15,3.4,14.0,1.6,DFX,High,20.4,Bad
+453,30,Male,Rural,Secondary,"20,000",100.0,Moderate,6.2,Intermedia,Yes,Muscle cramps,11.7,910,69,22.0,16,3.3,12.0,1.4,DFP,Medium,22.0,Bad
+454,41,Female,Urban,Graduate,"65,000",18.0,,29.0,Minor,No,,15.7,120,92,31.0,7,1.0,1.0,0.0,,,25.5,Good
+455,45,Male,Rural,Graduate,"60,000",20.0,,32.4,Minor,No,,15.9,110,90,33.0,6,1.1,1.0,0.0,,,26.1,Good
+456,36,Female,Urban,Graduate,"20,000",50.0,Mild,6.8,Intermedia,Yes,Fatigue,11.2,890,67,21.0,15,3.5,13.0,1.5,DFX,High,21.8,Bad
+457,37,Male,Rural,Secondary,"20,000",95.0,Moderate,7.1,Intermedia,Yes,,11.5,870,66,22.0,14,3.7,13.0,1.4,DFX,Medium,22.2,Bad
+458,48,Male,Rural,Graduate,"65,000",25.0,,33.0,Minor,No,,16.0,100,92,32.0,6,1.2,1.0,0.0,,,25.9,Good
+459,35,Female,Urban,Graduate,"25,000",35.0,Mild,6.4,Intermedia,Yes,Weakness,11.7,860,67,21.0,16,3.5,13.0,1.5,DFX,High,22.5,Bad
+460,41,Male,Rural,Secondary,"20,000",70.0,Moderate,7.1,Intermedia,Yes,Muscle pain,11.3,910,65,22.0,15,3.6,14.0,1.3,DFP,Medium,21.7,Bad
+461,19,Male,Rural,Secondary,"20,000",85.0,High,3.0,Major,Yes,Bone pain,6.8,3500,53,12.0,30,12.0,42.0,7.2,DFP,Medium,15.1,Bad
+462,15,Female,Urban,Secondary,"15,000",50.0,Moderate,2.3,Major,Yes,Liver problems,6.3,3900,52,13.0,30,12.5,43.0,7.4,DFP,Medium,13.6,Bad
+463,20,Male,Rural,Secondary,"15,000",90.0,High,3.5,Major,Yes,"Fatigue, Bone pain",6.9,3400,51,12.0,29,11.8,40.0,7.0,DFX,High,16.2,Bad
+464,25,Female,Urban,Graduate,"25,000",25.0,Mild,4.2,Intermedia,No,Headache,11.2,980,67,22.0,15,3.5,14.0,1.7,DFX,High,21.3,Bad
+465,28,Male,Rural,Graduate,"20,000",65.0,Moderate,5.5,Intermedia,Yes,Joint pain,11.8,900,66,21.0,16,3.6,13.0,1.6,DFP,Medium,22.0,Bad
+466,33,Female,Urban,Graduate,"30,000",15.0,Low,6.0,Intermedia,No,,12.4,850,70,23.0,14,3.1,12.0,1.5,DFX,High,22.7,Bad
+467,39,Male,Rural,Secondary,"20,000",80.0,Moderate,7.3,Intermedia,Yes,Iron overload,11.5,870,68,22.0,15,3.4,13.0,1.4,DFP,Medium,21.9,Bad
+468,43,Female,Urban,Graduate,"70,000",10.0,,29.5,Minor,No,,15.7,95,90,33.0,7,1.1,1.0,0.0,,,24.8,Good
+469,40,Male,Rural,Secondary,"15,000",75.0,Moderate,6.5,Intermedia,Yes,Fatigue,11.2,930,65,20.0,17,3.6,14.0,1.5,DFP,Medium,22.0,Bad
+470,50,Female,Urban,Graduate,"70,000",10.0,,32.0,Minor,No,,15.6,90,91,32.0,6,1.0,1.0,0.0,,,24.9,Good
+471,45,Male,Rural,Graduate,"60,000",20.0,,30.5,Minor,No,,16.1,95,90,33.0,6,1.1,1.0,0.0,,,25.4,Good
+472,34,Female,Urban,Graduate,"25,000",40.0,Mild,5.2,Intermedia,Yes,Weakness,12.0,860,68,22.0,15,3.3,12.0,1.5,DFX,High,22.3,Bad
+473,17,Male,Rural,Secondary,"15,000",,High,2.6,Major,Yes,Bone pain,5.8,3600,51,12.0,30,12.3,42.0,6.9,DFP,Medium,14.6,Bad
+474,16,Female,Rural,Secondary,"20,000",65.0,Moderate,2.8,Major,Yes,Liver issues,6.2,4000,52,13.0,31,11.2,41.0,7.3,DFP,Medium,13.2,Bad
+475,22,Male,Urban,Graduate,"20,000",20.0,Mild,3.3,Intermedia,No,Joint pain,11.5,890,66,21.0,16,3.8,13.0,1.6,DFX,High,21.1,Bad
+476,29,Female,Urban,Graduate,"25,000",30.0,Low,5.7,Intermedia,No,,12.7,780,69,23.0,15,3.0,11.0,1.4,,High,22.6,Bad
+477,14,Male,Rural,Secondary,"10,000",75.0,Moderate,2.0,Major,Yes,Liver enlargement,6.1,4100,53,12.0,31,12.7,43.0,7.2,DFP,Medium,13.5,Bad
+478,23,Female,Urban,Graduate,"25,000",20.0,Mild,4.5,Intermedia,No,Joint pain,11.8,870,67,21.0,15,3.6,13.0,1.6,DFX,High,21.5,Bad
+479,30,Male,Rural,Graduate,"20,000",55.0,Moderate,6.0,Intermedia,Yes,Fatigue,11.2,940,66,22.0,16,3.8,14.0,1.5,DFP,Medium,22.2,Bad
+480,42,Female,Urban,Graduate,"70,000",10.0,,29.2,Minor,No,,15.9,100,91,33.0,6,1.1,1.0,0.0,,,25.1,Good
+481,48,Male,Rural,Graduate,"65,000",25.0,,34.0,Minor,No,,15.7,90,92,34.0,6,1.0,1.0,0.0,,,26.0,Good
+482,37,Female,Urban,Graduate,"25,000",35.0,Low,5.5,Intermedia,Yes,Weakness,12.1,880,68,22.0,14,3.2,12.0,1.5,DFX,High,22.4,Bad
+483,19,Male,Rural,Secondary,"15,000",80.0,High,3.1,Major,Yes,Bone deformities,5.7,3600,51,12.0,30,12.1,41.0,7.1,DFP,Medium,14.7,Bad
+484,35,Male,Rural,Graduate,"20,000",55.0,Moderate,6.3,Intermedia,Yes,Fatigue,11.1,980,66,22.0,15,3.9,14.0,1.4,DFP,Medium,21.8,Bad
+485,41,Female,Urban,Graduate,"70,000",12.0,,31.4,Minor,No,,15.8,90,90,32.0,6,1.0,1.0,0.0,,,24.6,Good
+486,49,Male,Rural,Graduate,"60,000",28.0,,33.7,Minor,No,,16.0,95,92,33.0,6,1.1,1.0,0.0,,,25.6,Good
+487,39,Female,Urban,Graduate,"25,000",38.0,Mild,5.1,Intermedia,Yes,Weakness,12.2,860,68,23.0,15,3.2,12.0,1.5,DFX,High,22.5,Bad
+488,18,Male,Rural,Secondary,"10,000",60.0,Moderate,2.1,Major,Yes,Liver issues,6.3,3900,52,12.0,30,12.1,42.0,7.0,DFP,Medium,13.8,Bad
+489,27,Female,Urban,Graduate,"25,000",18.0,Low,4.0,Intermedia,No,Joint pain,11.9,910,67,21.0,16,3.5,13.0,1.6,DFX,High,21.3,Bad
+490,36,Female,Urban,Graduate,"25,000",40.0,Mild,5.6,Intermedia,Yes,Weakness,12.0,890,67,23.0,14,3.3,13.0,1.5,DFX,High,23.1,Bad
+491,21,Male,Rural,Secondary,"15,000",72.0,High,2.8,Major,Yes,Bone deformities,5.6,3700,49,12.0,29,11.3,40.0,6.8,DFP,Medium,13.9,Bad
+492,16,Male,Rural,Secondary,"10,000",65.0,Moderate,2.3,Major,Yes,Liver issues,6.4,3800,52,12.0,30,11.5,42.0,6.9,DFP,Medium,14.3,Bad
+493,26,Female,Urban,Graduate,"25,000",18.0,Mild,4.2,Intermedia,No,Joint pain,11.7,850,66,21.0,15,3.4,12.0,1.7,DFX,High,20.9,Bad
+494,31,Male,Rural,Graduate,"20,000",60.0,Moderate,6.2,Intermedia,Yes,Fatigue,11.0,960,65,22.0,16,4.0,14.0,1.5,DFP,Medium,22.0,Bad
+495,45,Female,Urban,Secondary,"70,000",12.0,,30.3,Minor,No,,15.9,85,90,32.0,6,1.0,1.0,0.0,,,25.0,Good
+496,52,Male,Rural,Graduate,"65,000",30.0,,33.5,Minor,No,,15.8,95,91,33.0,6,1.1,1.0,0.0,,,25.7,Good
+497,25,Female,Urban,Graduate,"20,000",19.0,Mild,3.9,Intermedia,No,"Headache, Tiredness",11.6,890,67,20.0,17,3.6,13.0,1.8,DFX,High,21.2,Bad
+498,33,Male,Rural,Graduate,"25,000",58.0,Moderate,6.5,Intermedia,Yes,Joint pain,11.3,1000,68,21.0,16,3.8,14.0,1.6,DFP,High,22.7,Bad
+499,42,Female,Urban,Graduate,"70,000",14.0,,32.2,Minor,No,,15.7,80,89,32.0,6,1.2,1.0,0.0,,,23.8,Good
+500,48,Male,Rural,Graduate,"60,000",260.0,,34.5,Minor,No,,16.0,97,92,33.0,5,1.1,1.0,0.0,,,25.2,Good
+501,38,Male,Urban,Graduate,"25,000",41.0,Mild,5.4,Intermedia,Yes,Weakness,12.3,880,66,22.0,15,3.4,12.0,1.6,DFX,High,21.5,Bad
+502,29,Male,Urban,Graduate,"20,000",16.0,Mild,4.5,Intermedia,No,Fatigue,11.8,900,66,21.0,16,3.3,14.0,1.9,DFX,High,22.4,Bad
+503,35,Female,Rural,Graduate,"20,000",55.0,Moderate,6.8,Intermedia,Yes,"Joint pain, weakness",11.1,1020,67,22.0,17,3.5,15.0,1.4,DFP,High,23.0,Bad
+504,50,Male,Urban,Postgraduate,"70,000",10.0,,33.0,Minor,No,,15.6,90,91,32.0,6,1.1,1.0,0.0,,,24.9,Good
+505,46,Female,Rural,Graduate,"65,000",32.0,,31.2,Minor,No,,15.9,100,90,33.0,5,1.0,1.0,0.0,,,25.6,Good
+506,40,Male,Rural,Graduate,"25,000",43.0,Mild,5.9,Intermedia,Yes,Low energy,12.1,870,68,22.0,15,3.2,13.0,1.7,DFX,High,23.4,Bad
+507,24,Female,Rural,Secondary,"15,000",78.0,High,3.0,Major,Yes,Bone deformities,5.9,3700,47,11.0,29,11.7,42.0,7.1,DFP,Medium,13.4,Bad
+508,49,Female,Urban,Graduate,"75,000",12.0,,32.8,Minor,No,,15.9,85,88,31.0,6,1.2,1.0,0.0,,,24.3,Good
+509,52,Male,Rural,Graduate,"65,000",28.0,,30.5,Minor,No,,15.8,95,90,30.0,5,1.1,1.0,0.0,,,25.1,Good
+510,43,Female,Urban,Graduate,"25,000",40.0,Mild,5.2,Intermedia,Yes,Weakness,12.4,860,65,21.0,15,3.3,14.0,1.6,DFX,High,22.8,Bad
+511,27,Male,Rural,Secondary,"15,000",74.0,High,2.8,Major,Yes,Fatigue,6.1,3650,49,11.0,28,11.5,42.0,7.3,DFP,Medium,13.9,Bad
+512,10,Female,Urban,Primary,"20,000",36.0,High,1.0,Major,Yes,Pale skin,4.3,7000,47,11.0,37,14.5,53.0,9.1,DFX + DFP,Low,9.1,Bad
+513,8,Male,Rural,,"35,000",150.0,High,1.2,Major,Yes,Delayed growth,3.7,9100,43,9.0,41,16.9,62.0,10.9,DFX + DFP,Low,8.2,Bad
+514,16,Female,Urban,Secondary,"25,000",30.0,Moderate,1.4,Major,No,Fatigue,5.2,4400,52,13.0,33,13.0,47.0,8.5,DFX,Medium,10.3,Bad
+515,21,Male,Rural,Secondary,"10,000",64.0,Moderate,2.3,Major,Yes,Joint pain,6.0,4100,51,12.0,32,12.0,44.0,6.9,DFP,Medium,13.5,Bad
+516,32,Female,Urban,Graduate,"20,000",20.0,Mild,4.8,Intermedia,No,Weakness,11.5,920,66,20.0,18,3.5,13.0,1.7,DFX,High,21.9,Bad
+517,38,Male,Rural,Graduate,"20,000",50.0,Moderate,6.2,Intermedia,Yes,Bone pain,11.2,980,67,21.0,16,3.4,12.0,1.8,,High,22.5,Bad
+518,39,Female,Rural,Graduate,"20,000",52.0,Moderate,6.5,Intermedia,Yes,Low energy,11.0,960,68,21.0,16,3.2,14.0,1.5,DFP,High,23.1,Bad
+519,53,Male,Urban,Postgraduate,"75,000",11.0,,31.8,Minor,No,,15.7,85,89,32.0,6,1.0,1.0,0.0,,,24.5,Good
+520,47,Female,Urban,Graduate,"65,000",26.0,,30.2,Minor,No,,15.8,95,91,31.0,5,1.2,1.0,0.0,,,25.7,Good
+521,42,Male,Urban,Graduate,"30,000",45.0,Mild,5.8,Intermedia,Yes,Fatigue,12.3,850,66,21.0,15,3.3,13.0,1.8,DFX,High,22.9,Bad
+522,25,Female,Rural,Secondary,"15,000",70.0,High,3.3,Major,Yes,Weakness,5.8,3800,48,11.0,29,11.8,41.0,7.2,DFP,Medium,13.2,Bad
+523,12,Male,Urban,Primary,"15,000",40.0,High,1.0,Major,Yes,Delayed growth,4.5,6900,46,11.0,38,14.6,52.0,9.5,DFX + DFP,Low,8.6,Bad
+524,14,Male,Urban,Secondary,"30,000",20.0,Moderate,1.7,Major,No,Dizziness,5.1,4200,53,13.0,34,13.1,49.0,8.4,DFX,Medium,10.5,Bad
+525,20,Male,Rural,Secondary,"10,000",60.0,Moderate,2.5,Major,Yes,Weakness,6.4,4000,51,12.0,30,12.4,43.0,6.8,DFP,Medium,13.1,Bad
+526,31,Male,Urban,Graduate,"20,000",15.0,Mild,4.2,Intermedia,No,Pale skin,11.6,870,67,20.0,17,3.6,15.0,1.9,DFX,High,22.7,Bad
+527,23,Female,Urban,Secondary,"20,000",58.0,Moderate,2.6,Major,Yes,Joint pain,6.7,4050,50,12.0,29,12.5,42.0,6.5,DFP,Medium,13.0,Bad
+528,33,Male,Urban,Graduate,"20,000",18.0,Mild,4.4,Intermedia,No,Fatigue,11.3,900,68,20.0,16,3.7,16.0,2.0,DFX,High,22.4,Bad
+529,40,Female,Rural,Graduate,"25,000",53.0,Moderate,6.8,Intermedia,Yes,Bone pain,11.1,970,69,22.0,15,3.1,13.0,1.7,DFP,High,23.3,Bad
+530,55,Male,Urban,Graduate,"75,000",10.0,,31.5,Minor,No,,16.0,90,90,32.0,5,1.0,1.0,0.0,,,25.0,Good
+531,48,Female,Rural,Graduate,"65,000",27.0,,30.7,Minor,No,,15.9,100,89,31.0,6,1.3,1.0,0.0,,,24.8,Good
+532,44,Male,Urban,Graduate,"30,000",43.0,Mild,5.9,Intermedia,Yes,Fatigue,12.5,860,67,21.0,15,3.5,14.0,1.9,DFX,High,23.0,Bad
+533,28,Female,Rural,Secondary,"15,000",75.0,High,3.4,Major,Yes,Weakness,6.0,3750,49,12.0,30,12.0,40.0,7.5,DFP,Medium,13.4,Bad
+534,56,Female,Rural,Secondary,"75,000",90.0,,32.0,Minor,No,,16.2,95,88,31.0,5,1.1,1.0,0.0,,,25.2,Good
+535,50,Male,Rural,Graduate,"65,000",300.0,,30.9,Minor,No,,15.5,100,90,32.0,6,1.3,1.0,0.0,,,24.9,Good
+536,46,Female,Urban,Graduate,"30,000",42.0,Mild,6.0,Intermedia,Yes,Pale skin,12.7,870,66,20.0,15,3.4,14.0,1.7,DFX,High,23.2,Bad
+537,29,Male,Rural,Secondary,"15,000",72.0,High,3.5,Major,Yes,Weakness,6.1,3700,48,11.0,29,12.1,39.0,7.7,DFP,Medium,13.6,Bad
+538,14,Female,Urban,Primary,"20,000",43.0,High,1.2,Major,Yes,Delayed growth,4.9,7100,46,11.0,36,15.2,50.0,9.0,DFX + DFP,Low,8.7,Bad
+539,17,Female,Urban,Secondary,"30,000",23.0,Moderate,1.8,Major,No,Weakness,5.5,4100,52,13.0,32,12.9,47.0,8.6,DFX,Medium,10.3,Bad
+540,24,Male,Rural,Secondary,"10,000",55.0,Moderate,2.7,Major,Yes,Joint pain,6.9,3950,49,11.0,28,12.3,41.0,6.3,DFP,Medium,12.8,Bad
+541,36,Female,Urban,Graduate,"20,000",20.0,Mild,4.5,Intermedia,No,Fatigue,11.5,910,67,20.0,15,3.5,15.0,1.8,DFX,High,22.6,Bad
+542,42,Male,Urban,Graduate,"25,000",50.0,Moderate,7.0,Intermedia,Yes,Bone pain,11.2,980,68,21.0,14,3.0,13.0,1.6,,High,23.4,Bad
+543,19,Male,Urban,Secondary,"25,000",22.0,Moderate,1.7,Major,No,Weakness,5.6,4200,53,13.5,31,13.0,46.0,8.7,DFX,Medium,10.1,Bad
+544,26,Female,Rural,Secondary,"15,000",57.0,Moderate,2.9,Major,Yes,Joint pain,7.0,4000,49,11.5,29,12.0,40.0,6.2,DFP,Medium,12.6,Bad
+545,37,Male,Urban,Graduate,"20,000",19.0,Mild,4.7,Intermedia,No,Fatigue,11.6,920,68,21.0,15,3.6,15.0,1.7,DFX,High,22.5,Bad
+546,43,Female,Rural,Graduate,"25,000",51.0,Moderate,7.2,Intermedia,Yes,Bone pain,11.0,960,67,20.0,14,2.9,12.0,1.5,DFP,High,23.1,Bad
+547,58,Male,Urban,Graduate,"80,000",10.0,,32.5,Minor,No,,16.1,100,89,31.0,6,1.2,1.0,0.0,,,25.1,Good
+548,52,Female,Rural,Graduate,"65,000",28.0,,31.2,Minor,No,,15.7,105,90,32.0,5,1.3,1.0,0.0,,,25.0,Good
+549,47,Male,Urban,Graduate,"30,000",40.0,Mild,6.2,Intermedia,Yes,Fatigue,12.8,880,66,21.0,15,3.3,14.0,1.6,DFX,High,23.4,Bad
+550,30,Male,Rural,Secondary,"15,000",70.0,High,3.6,Major,Yes,Weakness,6.2,3650,47,12.0,30,12.2,38.0,7.8,DFP,Medium,13.3,Bad
+551,15,Male,Urban,Primary,"15,000",45.0,High,1.3,Major,Yes,Delayed growth,5.0,7200,45,11.0,35,15.5,49.0,9.1,DFX + DFP,Low,8.6,Bad
+552,57,Female,Urban,Graduate,"80,000",11.0,,33.0,Minor,No,,16.0,110,88,30.5,6,1.0,1.0,0.0,,,25.5,Good
+553,53,Male,Rural,Graduate,"70,000",29.0,,31.8,Minor,No,,15.6,95,91,31.8,5,1.4,1.0,0.0,,,25.3,Good
+554,48,Female,Urban,Graduate,"30,000",43.0,Mild,6.1,Intermedia,Yes,"Fatigue, pale skin",12.9,890,65,20.8,16,3.2,15.0,1.5,DFX,High,23.7,Bad
+555,31,Male,Rural,Secondary,"15,000",75.0,High,3.8,Major,Yes,Weakness,6.3,3800,46,12.0,31,12.8,37.0,7.9,DFP,Medium,14.0,Bad
+556,16,Female,Urban,Primary,"40,000",46.0,High,1.4,Major,Yes,Delayed growth,4.8,7300,44,11.5,34,15.7,51.0,9.2,DFX + DFP,Low,8.4,Bad
+557,20,Female,Urban,Secondary,"20,000",210.0,Moderate,1.9,Major,No,Weakness,5.8,4300,54,13.2,32,13.5,48.0,8.9,DFX,Medium,10.5,Bad
+558,25,Male,Rural,Secondary,"10,000",60.0,Moderate,2.8,Major,Yes,Joint pain,6.8,4100,48,11.3,28,12.5,42.0,6.5,DFP,Medium,13.0,Bad
+559,35,Female,Urban,Graduate,"20,000",180.0,Mild,4.3,Intermedia,No,Fatigue,11.3,900,67,20.5,15,3.8,14.0,1.9,DFX,High,22.3,Bad
+560,44,Male,Rural,Graduate,"25,000",52.0,Moderate,7.5,Intermedia,Yes,Bone pain,11.4,940,66,21.1,14,3.1,13.0,1.7,DFP,High,23.7,Bad
+561,9,Female,Rural,Primary,"30,000",170.0,High,1.0,Major,Yes,Fatigue,3.8,10000,45,9.0,41,16.5,62.0,11.0,DFX + DFP,Low,7.5,Bad
+562,18,Male,Urban,Secondary,"15,000",25.0,Moderate,1.5,Major,No,Weakness,5.4,4100,53,12.8,33,13.2,45.0,8.5,,Medium,9.8,Bad
+563,27,Female,Urban,Secondary,"15,000",55.0,Moderate,3.0,Major,Yes,Joint pain,7.2,3950,48,11.6,29,12.4,41.0,6.3,DFP,Medium,12.8,Bad
+564,33,Male,Urban,Graduate,"25,000",20.0,Mild,5.0,Intermedia,No,Fatigue,11.7,920,66,21.3,15,3.7,14.0,1.8,DFX,High,22.6,Bad
+565,46,Female,Rural,Graduate,"25,000",48.0,Moderate,7.0,Intermedia,Yes,Bone pain,11.1,970,68,20.7,14,3.0,13.0,1.6,DFP,High,23.0,Bad
+566,55,Male,Urban,Graduate,"75,000",12.0,,30.0,Minor,No,,16.2,115,89,31.0,6,1.1,1.0,0.0,,,24.9,Good
+567,50,Female,Rural,Graduate,"65,000",30.0,,32.0,Minor,No,,15.5,100,90,31.5,5,1.2,1.0,0.0,,,25.2,Good
+568,45,Male,Urban,Graduate,"30,000",38.0,Mild,6.5,Intermedia,Yes,Fatigue,12.5,875,65,20.4,16,3.1,14.0,1.7,DFX,High,23.1,Bad
+569,32,Female,Rural,Secondary,"15,000",68.0,High,3.5,Major,Yes,Weakness,6.0,3700,46,12.1,30,12.0,38.0,7.7,DFP,Medium,13.5,Bad
+570,54,Male,Rural,Graduate,"70,000",28.0,,32.5,Minor,No,,15.7,97,89,31.6,5,1.3,1.0,0.0,,,25.1,Good
+571,49,Female,Urban,Graduate,"30,000",40.0,Mild,6.2,Intermedia,Yes,Fatigue,12.7,880,66,20.9,15,3.3,15.0,1.4,DFX,High,23.5,Bad
+572,30,Male,Rural,Secondary,"20,000",70.0,High,3.6,Major,Yes,Weakness,6.1,3850,47,12.3,32,13.0,39.0,7.8,DFP,Medium,13.8,Bad
+573,17,Female,Urban,Primary,"20,000",45.0,High,1.3,Major,Yes,Delayed growth,4.7,7200,43,11.4,33,15.8,52.0,9.3,DFX + DFP,Low,8.2,Bad
+574,19,Female,Urban,Secondary,"25,000",20.0,Moderate,1.8,Major,No,Weakness,5.7,4400,54,13.0,33,13.8,49.0,8.8,DFX,Medium,10.3,Bad
+575,23,Male,Rural,Secondary,"15,000",65.0,Moderate,2.9,Major,Yes,Joint pain,6.5,4200,47,11.5,28,12.7,43.0,6.6,DFP,Medium,12.7,Bad
+576,36,Female,Urban,Graduate,"20,500",19.0,Mild,4.5,Intermedia,No,Fatigue,11.1,930,67,20.8,16,4.0,15.0,2.0,DFX,High,22.7,Bad
+577,43,Male,Rural,Graduate,"25,000",550.0,Moderate,7.2,Intermedia,Yes,Bone pain,11.6,960,66,21.4,15,3.3,14.0,1.6,DFP,High,23.4,Bad
+578,59,Female,Urban,Graduate,"85,000",10.0,,34.0,Minor,No,,15.8,105,88,30.8,6,1.1,1.0,0.0,,,25.7,Good
+579,48,Male,Urban,Graduate,"30,000",41.0,Mild,6.3,Intermedia,Yes,Fatigue,12.8,885,66,21.1,15,3.4,15.0,1.5,DFX,High,23.6,Bad
+580,29,Female,Rural,Secondary,"15,000",69.0,High,3.7,Major,Yes,Weakness,6.3,3800,47,12.4,31,12.8,40.0,7.7,DFP,Medium,13.7,Bad
+581,15,Male,Urban,Primary,"20,000",46.0,High,1.4,Major,Yes,Delayed growth,4.9,7150,44,11.2,34,15.6,51.0,9.2,DFX + DFP,Low,8.1,Bad
+582,7,Female,Rural,Primary,"10,000",165.0,High,0.9,Major,Yes,,3.6,9500,45,9.2,42,16.8,64.0,11.3,DFX + DFP,Low,7.1,Bad
+583,20,Male,Urban,Secondary,"10,000",22.0,Moderate,1.7,Major,No,Weakness,5.5,4300,53,12.9,32,13.5,47.0,8.9,DFX,Medium,10.1,Bad
+584,25,Female,Rural,Secondary,"20,000",60.0,Moderate,3.0,Major,Yes,Joint pain,6.7,4150,48,11.7,29,12.6,42.0,6.5,DFP,Medium,12.6,Bad
+585,38,Female,Urban,Graduate,"20,000",18.0,Mild,4.8,Intermedia,No,Fatigue,11.4,925,67,21.0,16,3.9,15.0,2.1,,High,22.5,Bad
+586,44,Female,Urban,Graduate,"25,000",52.0,Moderate,7.3,Intermedia,Yes,Fever,11.8,970,67,21.6,15,3.2,14.0,1.7,DFP,High,23.6,Bad
+587,58,Male,Urban,Graduate,"80,000",11.0,,33.5,Minor,No,,15.9,110,89,31.2,6,1.0,1.0,0.0,,,25.5,Good
+588,53,Female,Urban,Graduate,"70,000",27.0,,31.0,Minor,No,,15.6,98,90,31.4,5,1.3,1.0,0.0,,,25.0,Good
+589,21,Female,Urban,Secondary,"10,000",18.0,Moderate,1.9,Major,No,Weakness,5.8,4450,55,13.1,33,14.1,50.0,8.7,DFX,Medium,10.5,Bad
+590,24,Male,Rural,Secondary,"15,000",200.0,Moderate,2.7,Major,Yes,Joint pain,6.4,4250,49,11.9,30,12.8,44.0,6.4,DFP,Medium,12.9,Bad
+591,40,Female,Urban,Graduate,"25,000",16.0,Mild,5.0,Intermedia,No,Fatigue,11.3,920,68,21.2,16,3.7,16.0,2.2,DFX,High,22.3,Bad
+592,45,Male,Rural,Graduate,"25,000",48.0,Moderate,7.5,Intermedia,Yes,Fever,11.7,980,67,21.8,15,3.4,15.0,1.8,DFP,High,23.7,Bad
+593,60,Female,Rural,Secondary,"85,000",9.0,,34.5,Minor,No,,16.0,108,89,31.5,6,1.2,1.0,0.0,,,25.8,Good
+594,56,Male,Rural,Graduate,"70,000",25.0,,31.5,Minor,No,,15.8,100,90,31.8,5,1.4,1.0,0.0,,,25.3,Good
+595,50,Male,Urban,Graduate,"30,000",39.0,Mild,6.5,Intermedia,Yes,Fatigue,12.9,890,67,21.3,15,3.6,16.0,1.6,DFX,High,23.8,Bad
+596,31,Male,Rural,Secondary,"15,000",68.0,High,3.8,Major,Yes,Weakness,6.2,3900,48,12.6,32,13.2,41.0,7.9,DFP,Medium,13.9,Bad
+597,23,Male,Urban,Secondary,"25,000",20.0,Moderate,2.0,Major,No,Weakness,5.7,4200,54,13.2,33,14.0,48.0,9.0,DFX,Medium,10.5,Bad
+598,27,Female,Rural,Secondary,"15,000",65.0,Moderate,3.2,Major,Yes,Joint pain,6.5,4000,50,11.5,31,13.0,44.0,6.3,DFP,Medium,13.0,Bad
+599,55,Female,Rural,Graduate,"70,000",30.0,,32.0,Minor,No,,15.7,105,89,31.6,6,1.5,1.0,0.0,,,25.4,Good
+600,51,Male,Urban,Graduate,"30,000",40.0,Mild,6.8,Intermedia,Yes,Fatigue,12.5,880,67,21.5,15,3.8,15.0,1.8,DFX,High,23.5,Bad
+601,32,Female,Rural,Secondary,"15,000",70.0,High,4.0,Major,Yes,Weakness,6.1,4000,48,12.3,33,13.5,42.0,7.8,DFP,Medium,14.0,Bad
+602,22,Female,Rural,Secondary,"10,000",22.0,Moderate,1.8,Major,No,Weakness,5.5,4600,53,12.8,34,14.5,49.0,8.8,DFX,Medium,11.0,Bad
+603,26,Male,Rural,Secondary,"15,000",67.0,Moderate,3.0,Major,Yes,Joint pain,6.3,4100,51,11.2,32,13.1,45.0,6.6,DFP,Medium,13.2,Bad
+604,44,Female,Urban,Graduate,"25,000",14.0,Mild,5.3,Intermedia,No,Fatigue,11.1,920,67,20.9,15,3.9,18.0,2.3,DFX,High,22.8,Bad
+605,49,Male,Rural,Graduate,"25,000",52.0,Moderate,7.7,Intermedia,Yes,Fever,11.4,970,66,21.5,16,3.3,17.0,1.9,DFP,High,24.1,Bad
+606,57,Male,Rural,Graduate,"70,000",28.0,,33.0,Minor,No,,15.6,110,90,31.7,6,1.3,1.0,0.0,,,25.7,Good
+607,53,Female,Urban,Graduate,"35,000",37.0,Mild,6.9,Intermedia,Yes,Pale skin,12.8,870,66,21.1,16,3.8,17.0,1.7,DFX,High,23.3,Bad
+608,33,Male,Rural,Secondary,"20,000",69.0,High,3.9,Major,Yes,Weakness,6.0,4050,49,12.0,33,13.6,43.0,8.0,DFP,Medium,14.2,Bad
+609,56,Male,Rural,Graduate,"70,000",35.0,,32.8,Minor,No,,15.8,115,90,31.4,6,1.2,1.0,0.0,,,25.8,Good
+610,52,Male,Urban,Graduate,"30,000",38.0,Mild,6.7,Intermedia,Yes,Fatigue,12.3,890,67,21.3,15,3.9,18.0,1.6,DFX,High,23.6,Bad
+611,30,Female,Rural,Secondary,"15,000",75.0,High,4.1,Major,Yes,Weakness,6.4,4100,48,12.5,33,13.9,44.0,7.7,DFP,Medium,14.1,Bad
+612,25,Female,Rural,Secondary,"15,000",70.0,Moderate,2.8,Major,Yes,Joint pain,6.2,4200,50,11.4,30,13.4,45.0,6.7,DFP,Medium,12.8,Bad
+613,41,Male,Urban,Graduate,"25,000",20.0,Mild,5.1,Intermedia,No,Fatigue,10.9,950,68,20.7,15,3.6,16.0,2.4,,High,23.0,Bad
+614,47,Female,Urban,Graduate,"25,000",45.0,Moderate,7.5,Intermedia,Yes,Bone pain,11.2,980,65,21.8,17,3.8,17.0,2.0,DFP,High,23.5,Bad
+615,24,Female,Urban,Secondary,"20,000",20.0,Moderate,2.1,Major,No,Weakness,5.8,4400,55,13.1,31,14.7,48.0,9.0,DFX,Medium,11.3,Bad
+616,35,Male,Rural,Secondary,"15,000",60.0,Moderate,4.2,Major,Yes,Joint pain,6.5,4200,52,11.8,32,13.5,46.0,7.0,DFP,Medium,13.5,Bad
+617,48,Female,Urban,Graduate,"25,000",18.0,Mild,6.1,Intermedia,No,Fatigue,11.3,930,66,21.0,16,3.5,17.0,2.1,DFX,High,23.4,Bad

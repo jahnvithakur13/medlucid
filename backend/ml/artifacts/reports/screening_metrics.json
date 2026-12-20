@@ -1,0 +1,368 @@
+{
+  "warning": "Research prototype trained on one Thai hospital dataset. It estimates which Hb-typing pattern a CBC resembles; it does not replace Hb typing / HPLC or DNA testing.",
+  "clinical_validation": false,
+  "dataset": "CBC indices data set, Mendeley Data doi:10.17632/p85w7tbjbh.1 (Thailand)",
+  "classes": [
+    "normal",
+    "alpha_possible",
+    "hbe_trait",
+    "other_thal"
+  ],
+  "class_labels": {
+    "normal": "Normal / not clinically significant",
+    "alpha_possible": "Normal Hb typing \u00b1 possible \u03b1-thalassemia",
+    "hbe_trait": "Hb E trait \u00b1 \u03b1-thalassemia",
+    "other_thal": "Other thalassemic pattern"
+  },
+  "sha256": {
+    "thai_cbc_5778.csv": "7bd0bd6cb4383001e7290232409a9a7755b4f5915489050a61e1f41c95e34dba",
+    "thai_cbc_external_625.csv": "989299380826b74e844db7453bc77ee4b97114aaf12d603c161f95e9763f9c47"
+  },
+  "versions": {
+    "python": "3.11.9",
+    "sklearn": "1.9.0"
+  },
+  "split": {
+    "method": "first fold of 5-fold StratifiedGroupKFold (groups = identical CBC profiles)",
+    "train_n": 4622,
+    "test_n": 1156,
+    "external_n": 625,
+    "train_class_counts": {
+      "normal": 2579,
+      "hbe_trait": 1090,
+      "alpha_possible": 576,
+      "other_thal": 377
+    }
+  },
+  "rule_baseline_mcv80_or_mch27": {
+    "source": "MCV/MCH microcytosis screening rule, e.g. Tran et al. 2023 (PMC10171208)",
+    "internal_test": {
+      "accuracy": 0.9160899653979239,
+      "sensitivity": 0.9041095890410958,
+      "sensitivity_95pct_ci": [
+        0.8752115583896811,
+        0.9282162954154556
+      ],
+      "specificity": 0.9255813953488372,
+      "specificity_95pct_ci": [
+        0.9025402420410139,
+        0.9446228475935767
+      ]
+    },
+    "external": {
+      "accuracy": 0.9632,
+      "sensitivity": 0.9656084656084656,
+      "sensitivity_95pct_ci": [
+        0.9419074060942889,
+        0.9815632688289961
+      ],
+      "specificity": 0.9595141700404858,
+      "specificity_95pct_ci": [
+        0.9268072686022453,
+        0.9804174869338014
+      ]
+    },
+    "bangladesh_sensitivity": 0.7536466774716369
+  },
+  "majority_baseline_internal_accuracy": 0.5579584775086506,
+  "limitations": [
+    "Class 1 labels coincide with MCV<80 or MCH<27, so normal-vs-abnormal largely re-learns that rule.",
+    "Separating HbE trait, possible alpha-thalassemia and other patterns from a CBC alone is uncertain; Hb typing (HPLC/CE) and DNA analysis remain necessary.",
+    "Both cohorts come from Thailand; HbE prevalence there differs from other populations.",
+    "Bangladesh patients are known beta-thalassemia cases on transfusion (no controls), so only sensitivity can be checked and the Hb is pre-transfusion."
+  ],
+  "models": {
+    "screen_full": {
+      "features": [
+        "rbc",
+        "hemoglobin",
+        "mcv",
+        "mch",
+        "rdw"
+      ],
+      "selected_estimator": "SVC",
+      "selection_cv_balanced_accuracy": 0.6232728654409037,
+      "internal_test": {
+        "n": 1156,
+        "accuracy": 0.7724913494809689,
+        "accuracy_95pct_ci": [
+          0.747215494669009,
+          0.7963723821623692
+        ],
+        "balanced_accuracy": 0.6314642482860137,
+        "macro_f1": 0.6355930768098912,
+        "per_class_recall": {
+          "normal": 0.9147286821705426,
+          "alpha_possible": 0.4305555555555556,
+          "hbe_trait": 0.7279411764705882,
+          "other_thal": 0.45263157894736844
+        },
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "alpha_possible",
+            "hbe_trait",
+            "other_thal"
+          ],
+          "matrix": [
+            [
+              590,
+              1,
+              46,
+              8
+            ],
+            [
+              1,
+              62,
+              59,
+              22
+            ],
+            [
+              26,
+              35,
+              198,
+              13
+            ],
+            [
+              14,
+              18,
+              20,
+              43
+            ]
+          ]
+        },
+        "binary_abnormal": {
+          "accuracy": 0.916955017301038,
+          "sensitivity": 0.9197651663405088,
+          "sensitivity_95pct_ci": [
+            0.892725351309928,
+            0.941808939521795
+          ],
+          "specificity": 0.9147286821705426,
+          "specificity_95pct_ci": [
+            0.8904529270818191,
+            0.9351175207599018
+          ],
+          "auc": 0.9716409532911604
+        }
+      },
+      "external": {
+        "n": 625,
+        "accuracy": 0.7392,
+        "accuracy_95pct_ci": [
+          0.7028984022342831,
+          0.7732240548113849
+        ],
+        "balanced_accuracy": 0.6868339550625381,
+        "macro_f1": 0.648858782014647,
+        "per_class_recall": {
+          "normal": 0.951417004048583,
+          "alpha_possible": 0.4140127388535032,
+          "hbe_trait": 0.7569060773480663,
+          "other_thal": 0.625
+        },
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "alpha_possible",
+            "hbe_trait",
+            "other_thal"
+          ],
+          "matrix": [
+            [
+              235,
+              0,
+              10,
+              2
+            ],
+            [
+              2,
+              65,
+              48,
+              42
+            ],
+            [
+              9,
+              23,
+              137,
+              12
+            ],
+            [
+              0,
+              11,
+              4,
+              25
+            ]
+          ]
+        },
+        "binary_abnormal": {
+          "accuracy": 0.9632,
+          "sensitivity": 0.9708994708994709,
+          "sensitivity_95pct_ci": [
+            0.9485285476995985,
+            0.9853854635548172
+          ],
+          "specificity": 0.951417004048583,
+          "specificity_95pct_ci": [
+            0.9166736835762381,
+            0.9746477702586377
+          ],
+          "auc": 0.989305528779213
+        }
+      }
+    },
+    "screen_basic": {
+      "features": [
+        "hemoglobin",
+        "mcv",
+        "mch",
+        "rdw"
+      ],
+      "selected_estimator": "SVC",
+      "selection_cv_balanced_accuracy": 0.6284125123597094,
+      "internal_test": {
+        "n": 1156,
+        "accuracy": 0.7716262975778547,
+        "accuracy_95pct_ci": [
+          0.7463204156889582,
+          0.7955418275100744
+        ],
+        "balanced_accuracy": 0.6308306033551732,
+        "macro_f1": 0.6342178419785662,
+        "per_class_recall": {
+          "normal": 0.9162790697674419,
+          "alpha_possible": 0.4375,
+          "hbe_trait": 0.7169117647058824,
+          "other_thal": 0.45263157894736844
+        },
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "alpha_possible",
+            "hbe_trait",
+            "other_thal"
+          ],
+          "matrix": [
+            [
+              591,
+              3,
+              42,
+              9
+            ],
+            [
+              0,
+              63,
+              59,
+              22
+            ],
+            [
+              26,
+              38,
+              195,
+              13
+            ],
+            [
+              15,
+              17,
+              20,
+              43
+            ]
+          ]
+        },
+        "binary_abnormal": {
+          "accuracy": 0.9178200692041523,
+          "sensitivity": 0.9197651663405088,
+          "sensitivity_95pct_ci": [
+            0.892725351309928,
+            0.941808939521795
+          ],
+          "specificity": 0.9162790697674419,
+          "specificity_95pct_ci": [
+            0.892172999823627,
+            0.9364822784301633
+          ],
+          "auc": 0.9729486187593863
+        }
+      },
+      "external": {
+        "n": 625,
+        "accuracy": 0.7408,
+        "accuracy_95pct_ci": [
+          0.7045590563677097,
+          0.7747480332738359
+        ],
+        "balanced_accuracy": 0.688637452968721,
+        "macro_f1": 0.6521418852122582,
+        "per_class_recall": {
+          "normal": 0.951417004048583,
+          "alpha_possible": 0.4267515923566879,
+          "hbe_trait": 0.7513812154696132,
+          "other_thal": 0.625
+        },
+        "confusion_matrix": {
+          "labels": [
+            "normal",
+            "alpha_possible",
+            "hbe_trait",
+            "other_thal"
+          ],
+          "matrix": [
+            [
+              235,
+              1,
+              9,
+              2
+            ],
+            [
+              2,
+              67,
+              49,
+              39
+            ],
+            [
+              9,
+              23,
+              136,
+              13
+            ],
+            [
+              0,
+              11,
+              4,
+              25
+            ]
+          ]
+        },
+        "binary_abnormal": {
+          "accuracy": 0.9632,
+          "sensitivity": 0.9708994708994709,
+          "sensitivity_95pct_ci": [
+            0.9485285476995985,
+            0.9853854635548172
+          ],
+          "specificity": 0.951417004048583,
+          "specificity_95pct_ci": [
+            0.9166736835762381,
+            0.9746477702586377
+          ],
+          "auc": 0.9889627915943706
+        }
+      },
+      "bangladesh_beta_thal": {
+        "n": 617,
+        "flagged_abnormal": 0.7552674230145867,
+        "flagged_abnormal_by_type": {
+          "Intermedia": 1.0,
+          "Major": 1.0,
+          "Minor": 0.007
+        },
+        "predicted_class_share": {
+          "alpha_possible": 0.313,
+          "hbe_trait": 0.292,
+          "normal": 0.245,
+          "other_thal": 0.151
+        }
+      }
+    }
+  }
+}

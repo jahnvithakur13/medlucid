@@ -148,6 +148,7 @@ class LabValues(BaseModel):
     cbc_mch: Optional[float] = Field(default=None, ge=5, le=70, description="MCH pg")
     cbc_hba2: Optional[float] = Field(default=None, ge=0, le=100, description="HbA2 %")
     cbc_hbf: Optional[float] = Field(default=None, ge=0, le=100, description="HbF %")
+    cbc_rdw: Optional[float] = Field(default=None, ge=5, le=60, description="RDW-CV % (enables the HbE / alpha screen)")
 
     def to_model_input(self):
         return {
@@ -157,6 +158,7 @@ class LabValues(BaseModel):
             "mch": self.cbc_mch,
             "hba2": self.cbc_hba2,
             "hbf": self.cbc_hbf,
+            "rdw": self.cbc_rdw,
         }
 
 
@@ -179,6 +181,7 @@ class PredictionResult(BaseModel):
     model_variant: Optional[str] = None
     warning: Optional[str] = None
     clinical_use_allowed: bool = False
+    screening: Optional[dict] = None   # HbE / alpha pattern screen; only when RDW was supplied
 
 
 # ---------- Cases ----------
@@ -221,6 +224,7 @@ class CaseOut(BaseModel):
     cbc_mch: Optional[float] = None
     cbc_hba2: Optional[float] = None
     cbc_hbf: Optional[float] = None
+    cbc_rdw: Optional[float] = None
     region: Optional[str] = None
     family_history_text: Optional[str] = None
     weight_kg: Optional[float] = None
@@ -229,6 +233,7 @@ class CaseOut(BaseModel):
     bp_diastolic: Optional[int] = None
     has_smear: bool = False
     prediction: Optional[PredictionOut] = None
+    screening: Optional[dict] = None
 
     class Config:
         from_attributes = True

@@ -27,10 +27,11 @@ export async function api(path, { method = "GET", body } = {}) {
   return data;
 }
 
-export async function apiUpload(path, file) {
+export async function apiUpload(path, file, fields = {}) {
   const token = localStorage.getItem(TOKEN_KEY);
   const form = new FormData();
   form.append("file", file);
+  Object.entries(fields).forEach(([k, v]) => form.append(k, v));
   const res = await fetch(BASE + path, { method: "POST", headers: token ? { Authorization: `Bearer ${token}` } : {}, body: form });
   const data = await res.json().catch(() => null);
   if (!res.ok) throw new Error(errorMessage(data, res.status));

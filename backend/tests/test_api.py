@@ -34,6 +34,21 @@ from app.models import User, RoleEnum, DoctorProfile, DoctorStatusEnum  # noqa: 
 TRAIT = {"age": 34, "cbc_hb": 11.2, "cbc_mcv": 66, "cbc_mch": 21, "cbc_hba2": 5.1, "cbc_hbf": 0.8}
 
 
+def synthetic_smear():
+    """Pink discs (some elongated) on a pale background, enough for segmentation to find separate cells."""
+    from PIL import Image, ImageDraw
+    import io as _io
+    im = Image.new("RGB", (400, 300), (225, 230, 235))
+    d = ImageDraw.Draw(im)
+    for i in range(5):
+        for j in range(4):
+            x, y = 40 + i * 75, 40 + j * 70
+            d.ellipse([x - 22, y - (12 if (i + j) % 3 == 0 else 22), x + 22, y + (12 if (i + j) % 3 == 0 else 22)], fill=(200, 120, 140))
+            d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(215, 160, 175))
+    buf = _io.BytesIO(); im.save(buf, "PNG")
+    return buf.getvalue()
+
+
 class ApiTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -138,7 +153,7 @@ class ApiTests(unittest.TestCase):
         img = (__import__("pathlib").Path(__file__).resolve().parents[2] / "test_images" / "sample_cbc_hplc_trait_report.png").read_bytes()
         r = self.client.post("/patient/report/extract", files={"file": ("r.png", img, "image/png")}, headers=pat)
         self.assertEqual(r.status_code, 200, r.text)
-        self.assertEqual(r.json()["values"], {"age": 24.0, "cbc_hb": 11.8, "cbc_mcv": 68.5, "cbc_mch": 21.2, "cbc_hba2": 5.8, "cbc_hbf": 1.1})
+        self.assertEqual(r.json()["values"], {"age": 24.0, "cbc_hb": 11.8, "cbc_mcv": 68.5, "cbc_mch": 21.2, "cbc_rdw": 16.8, "cbc_hba2": 5.8, "cbc_hbf": 1.1})
         self.assertEqual(self.client.post("/patient/report/extract", files={"file": ("r.txt", b"hello", "text/plain")}, headers=pat).status_code, 415)
         self.assertEqual(self.client.post("/patient/report/extract", files={"file": ("r.png", img, "image/png")}).status_code, 401)
 
@@ -259,6 +274,75 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(self.client.post("/doctor/verification/documents/id", files={"file": ("i.png", picture(["x"]), "image/png")}, headers=token).status_code, 400)  # no uploads after approval
         finally:
             cfg.doctor_verification = old
+
+    def test_hbe_alpha_screen_runs_only_with_rdw(self):
+        d = self.auth("vdoc@example.com")
+        self.assertIsNone(self.client.post("/ml/predict", json=TRAIT, headers=d).json()["screening"])
+        normal = {"age": 30, "cbc_hb": 14.7, "cbc_mcv": 88, "cbc_mch": 29.2, "cbc_rdw": 13.1}
+        s = self.client.post("/ml/predict", json=normal, headers=d).json()["screening"]
+        self.assertEqual(s["predicted_pattern"], "normal")
+        self.assertFalse(s["rule_mcv80_or_mch27_positive"])
+        s = self.client.post("/ml/predict", json={**TRAIT, "cbc_rdw": 16}, headers=d).json()["screening"]
+        self.assertGreater(s["abnormal_probability"], 0.5)
+        self.assertAlmostEqual(sum(s["probabilities"].values()), 1.0, places=3)
+        self.assertEqual(self.client.post("/ml/predict", json={**normal, "cbc_rdw": 99}, headers=d).status_code, 422)
+        info = self.client.get("/ml/model-info").json()
+        self.assertEqual(info["screening"]["external_n"], 625)
+
+    def test_smear_model_is_doctor_only_and_detects_cells(self):
+        self.assertEqual(self.client.post("/ml/smear", files={"file": ("s.png", synthetic_smear(), "image/png")}).status_code, 401)
+        self.register("p9@example.com", "patient")
+        self.assertEqual(self.client.post("/ml/smear", files={"file": ("s.png", synthetic_smear(), "image/png")}, headers=self.auth("p9@example.com")).status_code, 403)
+        d = self.auth("vdoc@example.com")
+        r = self.client.post("/ml/smear", files={"file": ("s.png", synthetic_smear(), "image/png")}, headers=d)
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        self.assertEqual((body["mode"], body["cells_analysed"]), ("smear", 20))
+        self.assertEqual(sum(body["counts"].values()), 20)
+        self.assertFalse(body["clinical_use_allowed"])
+        self.assertTrue(body["overlay_jpeg"])
+        self.assertEqual(self.client.post("/ml/smear", files={"file": ("x.png", b"not an image", "image/png")}, headers=d).status_code, 422)
+        info = self.client.get("/ml/smear-model-info").json()
+        self.assertIn("test", info); self.assertIn("warning", info)
+
+    def test_smear_and_screening_results_reach_only_the_doctor(self):
+        self.register("p10@example.com", "patient"); pat = self.auth("p10@example.com")
+        self.register("p11@example.com", "patient"); other = self.auth("p11@example.com")
+        d1, d2 = self.auth("vdoc@example.com"), self.auth("vdoc2@example.com")
+        d1_id = self.client.get("/doctor/me", headers=d1).json()["user_id"]
+        case = self.client.post("/patient/cases", json={**TRAIT, "cbc_rdw": 16}, headers=pat).json()
+        self.assertNotIn("screening", case); self.assertNotIn("cbc_rdw", case)            # the patient never gets the screen
+        # a report photo is stored but not analysed; a smear photo is stored AND analysed
+        r = self.client.post(f"/patient/cases/{case['id']}/smear", files={"file": ("s.png", synthetic_smear(), "image/png")}, data={"kind": "report"}, headers=pat).json()
+        self.assertEqual((r["has_smear"], r["analysed"]), (True, False))
+        self.assertEqual(self.client.get(f"/doctor/cases/{case['id']}/smear-analysis", headers=d1).status_code, 404)
+        r = self.client.post(f"/patient/cases/{case['id']}/smear", files={"file": ("s.png", synthetic_smear(), "image/png")}, data={"kind": "smear"}, headers=pat).json()
+        self.assertTrue(r["analysed"], r)
+        bad = self.client.post(f"/patient/cases/{case['id']}/smear", files={"file": ("s.png", synthetic_smear(), "image/png")}, data={"kind": "weird"}, headers=pat)
+        self.assertEqual(bad.status_code, 422)
+        # no patient endpoint returns the analysis
+        for path in (f"/patient/cases/{case['id']}/prediction", "/patient/cases"):
+            self.assertNotIn("overlay_jpeg", str(self.client.get(path, headers=pat).json()))
+        self.assertEqual(self.client.get(f"/patient/cases/{case['id']}/smear-analysis", headers=pat).status_code, 404)
+        self.client.post("/patient/appointments", json={"case_id": case["id"], "doctor_id": d1_id}, headers=pat)
+        a = self.client.get(f"/doctor/cases/{case['id']}/smear-analysis", headers=d1)
+        self.assertEqual(a.status_code, 200, a.text)
+        self.assertEqual(a.json()["cells_analysed"], 20); self.assertTrue(a.json()["overlay_jpeg"])
+        detail = self.client.get(f"/doctor/cases/{case['id']}", headers=d1).json()
+        self.assertEqual(detail["cbc_rdw"], 16)
+        self.assertIn(detail["screening"]["predicted_pattern"], ["alpha_possible", "hbe_trait", "other_thal"])
+        self.assertEqual(self.client.get(f"/doctor/cases/{case['id']}/smear-analysis", headers=d2).status_code, 403)   # assigned to d1
+        # a lab report mislabelled as a smear is not run through the cell CNN
+        rep = (__import__("pathlib").Path(__file__).resolve().parents[2] / "test_images" / "sample_cbc_hplc_trait_report.png").read_bytes()
+        r = self.client.post(f"/patient/cases/{case['id']}/smear", files={"file": ("r.png", rep, "image/png")}, data={"kind": "smear"}, headers=pat).json()
+        self.assertFalse(r["analysed"]); self.assertIn("lab report", r["note"])
+        self.assertEqual(self.client.get(f"/doctor/cases/{case['id']}/smear-analysis", headers=d1).status_code, 404)   # old analysis dropped with the old image
+        # an image with no cells is still saved for the doctor, with a note instead of an error
+        case2 = self.client.post("/patient/cases", json={}, headers=other).json()
+        from PIL import Image as _I; import io as _io
+        blank = _io.BytesIO(); _I.new("RGB", (200, 200), (240, 240, 240)).save(blank, "PNG")
+        r = self.client.post(f"/patient/cases/{case2['id']}/smear", files={"file": ("b.png", blank.getvalue(), "image/png")}, data={"kind": "smear"}, headers=other).json()
+        self.assertEqual((r["has_smear"], r["analysed"]), (True, False)); self.assertTrue(r["note"])
 
     def test_genny_always_tells_user_to_consult_doctor(self):
         from app import healthbot

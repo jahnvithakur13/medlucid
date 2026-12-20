@@ -25,3 +25,6 @@ frontend/dist/
 
 # third-party sample report (not ours to redistribute)
 test_images/sample_cbc_report.jpg
+
+# a second copy of the project that was dropped into this folder; do not publish it
+MedLucid_Full 2/

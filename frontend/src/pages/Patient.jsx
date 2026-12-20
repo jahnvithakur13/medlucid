@@ -22,11 +22,12 @@ const FIELDS = [
   ["age", "Age years"],
   ["cbc_hba2", "HbA2 %"],
   ["cbc_hbf", "HbF %"],
+  ["cbc_rdw", "RDW-CV %"],
   ["weight_kg", "Weight kg"],
 ];
 const BLOOD_TYPES = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-const EMPTY = { cbc_hb: "", cbc_mcv: "", cbc_mch: "", age: "", cbc_hba2: "", cbc_hbf: "", weight_kg: "", blood_type: "", bp_systolic: "", bp_diastolic: "", region: "", family_history_text: "" };
-const SAMPLE = { cbc_hb: "11.2", cbc_mcv: "66", cbc_mch: "21", age: "34", cbc_hba2: "5.1", cbc_hbf: "0.8", weight_kg: "62", blood_type: "B+", bp_systolic: "118", bp_diastolic: "76", region: "Rural", family_history_text: "" };
+const EMPTY = { cbc_hb: "", cbc_mcv: "", cbc_mch: "", age: "", cbc_hba2: "", cbc_hbf: "", cbc_rdw: "", weight_kg: "", blood_type: "", bp_systolic: "", bp_diastolic: "", region: "", family_history_text: "" };
+const SAMPLE = { cbc_hb: "11.2", cbc_mcv: "66", cbc_mch: "21", age: "34", cbc_hba2: "5.1", cbc_hbf: "0.8", cbc_rdw: "16.2", weight_kg: "62", blood_type: "B+", bp_systolic: "118", bp_diastolic: "76", region: "Rural", family_history_text: "" };
 
 const SCREEN = {
   normal: { title: "Normal", pill: "pill-normal", text: "Your report values look normal on automated screening. This is not a diagnosis — if you have symptoms or concerns, please consult a doctor." },
@@ -53,6 +54,7 @@ export default function Patient({ user, navigate, logout, back, canBack }) {
   const [busy, setBusy] = useState(false);
   const [file, setFile] = useState(null);
   const [reading, setReading] = useState(false);
+  const [kind, setKind] = useState("report");   // "report": read the values; "smear": analysed by the cell-shape model for the doctor
   const [fillNote, setFillNote] = useState("");
   const [appts, setAppts] = useState([]);
   const loadAppts = () => api("/patient/appointments").then(setAppts).catch(() => {});
@@ -89,6 +91,7 @@ export default function Patient({ user, navigate, logout, back, canBack }) {
     if (!["image/png", "image/jpeg"].includes(f.type)) { e.target.value = ""; return setError("Please choose a PNG or JPEG image."); }
     if (f.size > 5 * 1024 * 1024) { e.target.value = ""; return setError("Image is too large (max 5 MB)."); }
     setFile(f);
+    if (kind === "smear") return setFillNote("Blood-smear photo: it will be analysed for your doctor. You can type any lab values you have.");
     setReading(true);  // read the values off the report and pre-fill the form
     try {
       const { values } = await apiUpload("/patient/report/extract", f);
@@ -96,7 +99,7 @@ export default function Patient({ user, navigate, logout, back, canBack }) {
       if (keys.length) {
         setForm(prev => ({ ...prev, ...Object.fromEntries(keys.map(k => [k, String(values[k])])) }));
         setFillNote(`Filled ${keys.length} field(s) from your report. Please check them before submitting — automatic reading can make mistakes.`);
-      } else setFillNote("No values could be read from this image — please type them if you have them.");
+      } else { setKind("smear"); setFillNote("No lab values found, so this is treated as a blood-smear photo and will be analysed for your doctor. If it is a lab report, switch to “Lab report” below and type the values."); }
     } catch (err) { setFillNote(err.message); }
     finally { setReading(false); }
   };
@@ -122,13 +125,15 @@ export default function Patient({ user, navigate, logout, back, canBack }) {
     try {
       const created = await api("/patient/cases", { method: "POST", body: {
         age: num(form.age), cbc_hb: num(form.cbc_hb), cbc_mcv: num(form.cbc_mcv), cbc_mch: num(form.cbc_mch),
-        cbc_hba2: num(form.cbc_hba2), cbc_hbf: num(form.cbc_hbf), region: form.region || null,
+        cbc_hba2: num(form.cbc_hba2), cbc_hbf: num(form.cbc_hbf), cbc_rdw: num(form.cbc_rdw), region: form.region || null,
         weight_kg: num(form.weight_kg), blood_type: form.blood_type || null,
         bp_systolic: num(form.bp_systolic), bp_diastolic: num(form.bp_diastolic),
         family_history_text: familyHistory ? (form.family_history_text || "Family history of thalassemia reported") : null,
       } });
-      try { await apiUpload(`/patient/cases/${created.id}/smear`, file); }
-      catch (err) { setError(`Your values were saved, but the image could not be uploaded: ${err.message}`); }
+      try {
+        const r = await apiUpload(`/patient/cases/${created.id}/smear`, file, { kind });
+        setMessage(r.analysed ? "Smear photo received — your doctor will see the cell analysis." : (r.note || ""));
+      } catch (err) { setError(`Your values were saved, but the image could not be uploaded: ${err.message}`); }
       setFile(null);
       document.getElementById("smear-input") && (document.getElementById("smear-input").value = "");
       await refresh(created.id);
@@ -141,7 +146,7 @@ export default function Patient({ user, navigate, logout, back, canBack }) {
 
   const newScreening = () => {
     setForm(EMPTY); setFamilyHistory(false); setError(""); setMessage(""); setFillNote("");
-    setFile(null); setSelected(null);
+    setFile(null); setSelected(null); setKind("report");
     const input = document.getElementById("smear-input"); if (input) input.value = "";
     document.getElementById("new-screening")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -212,7 +217,11 @@ export default function Patient({ user, navigate, logout, back, canBack }) {
                 <div className="small">{file ? `${(file.size / 1024).toFixed(0)} KB — click to change` : "Required · PNG or JPEG · max 5 MB"}</div></div>
             </label>
             <input id="smear-input" type="file" accept="image/png,image/jpeg" onChange={pickFile} style={{ display: "none" }} />
-            <div className="small" style={{ marginTop: 4 }}>Your doctor can view this image. The AI reads the values you type — it does not read the image.</div>
+            <div style={{ display: "flex", gap: 6, marginTop: 6, flexWrap: "wrap" }} role="radiogroup" aria-label="Type of image">
+              <button type="button" role="radio" aria-checked={kind === "report"} className={"btn " + (kind === "report" ? "btn-primary" : "btn-outline")} style={{ padding: "5px 10px", fontSize: 9 }} onClick={() => setKind("report")}>📄 Lab report</button>
+              <button type="button" role="radio" aria-checked={kind === "smear"} className={"btn " + (kind === "smear" ? "btn-primary" : "btn-outline")} style={{ padding: "5px 10px", fontSize: 9 }} onClick={() => setKind("smear")}>🔬 Blood-smear photo</button>
+            </div>
+            <div className="small" style={{ marginTop: 4 }}>Lab report: the values are read for you. Blood-smear photo: a cell-shape AI analyses it for your doctor. Your doctor sees the image; you only see the normal / abnormal flag.</div>
             {reading && <div className="small" style={{ marginTop: 6 }}>⏳ Reading values from your report…</div>}
             {!reading && fillNote && <div className="small" style={{ marginTop: 6, color: "var(--teal-800)" }}>{fillNote}</div>}
             {error && <div className="notice" role="alert">{error}</div>}

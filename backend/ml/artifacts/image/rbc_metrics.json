@@ -1,0 +1,964 @@
+{
+ "normalisation": "none",
+ "augmentation": "basic",
+ "seed": 42,
+ "classes": [
+  "normal",
+  "target_cell",
+  "teardrop",
+  "elliptocyte",
+  "stomatocyte",
+  "spherocyte",
+  "hypochromic",
+  "schistocyte",
+  "spiculated",
+  "white_cell",
+  "nucleated_rbc"
+ ],
+ "labels": {
+  "normal": "Normal",
+  "target_cell": "Target cell",
+  "teardrop": "Teardrop (dacrocyte)",
+  "elliptocyte": "Elliptocyte / ovalocyte / pencil",
+  "stomatocyte": "Stomatocyte",
+  "spherocyte": "Spherocyte",
+  "hypochromic": "Hypochromic",
+  "schistocyte": "Schistocyte",
+  "spiculated": "Spiculated (burr / acanthocyte)",
+  "white_cell": "White blood cell",
+  "nucleated_rbc": "Nucleated red cell (normoblast)"
+ },
+ "input_size": 64,
+ "split": "70/15/15 by source smear image, per dataset",
+ "datasets": {
+  "chula": "Chula RBC-12 (Naruenatthanaset et al. 2021), Chulalongkorn University, Thailand",
+  "rbcdataset": "RBCdataset (Tyas et al. 2022, doi:10.17632/rfdz6wfzn4.1), Universitas Gadjah Mada, Indonesia",
+  "mll23": "MLL23 (Nature Scientific Data 2025, doi:10.1038/s41597-025-06223-x), Munich Leukemia Laboratory; white-cell and normoblast images only, split by image (no patient IDs)"
+ },
+ "train_cells": 22817,
+ "test": {
+  "chula": {
+   "n_cells": 3499,
+   "n_smears": 90,
+   "accuracy_pct": 86.4,
+   "accuracy_95ci_pct": [
+    84.4,
+    88.6
+   ],
+   "balanced_accuracy_pct": 80.7,
+   "macro_f1_pct": 81.3,
+   "per_class_recall_pct": {
+    "normal": 85.9,
+    "target_cell": 92.2,
+    "teardrop": 65.1,
+    "elliptocyte": 86.7,
+    "stomatocyte": 92.0,
+    "spherocyte": 89.5,
+    "hypochromic": 68.0,
+    "schistocyte": 70.4,
+    "spiculated": 76.9
+   },
+   "confusion_matrix": {
+    "labels": [
+     "normal",
+     "target_cell",
+     "teardrop",
+     "elliptocyte",
+     "stomatocyte",
+     "spherocyte",
+     "hypochromic",
+     "schistocyte",
+     "spiculated"
+    ],
+    "matrix": [
+     [
+      856,
+      8,
+      0,
+      21,
+      25,
+      33,
+      43,
+      3,
+      8
+     ],
+     [
+      6,
+      377,
+      0,
+      2,
+      3,
+      2,
+      4,
+      15,
+      0
+     ],
+     [
+      1,
+      2,
+      28,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0
+     ],
+     [
+      60,
+      1,
+      1,
+      547,
+      5,
+      9,
+      7,
+      0,
+      1
+     ],
+     [
+      13,
+      7,
+      0,
+      1,
+      321,
+      0,
+      7,
+      0,
+      0
+     ],
+     [
+      39,
+      4,
+      0,
+      19,
+      0,
+      646,
+      0,
+      11,
+      3
+     ],
+     [
+      15,
+      13,
+      0,
+      2,
+      4,
+      1,
+      83,
+      0,
+      4
+     ],
+     [
+      5,
+      7,
+      2,
+      8,
+      3,
+      9,
+      1,
+      95,
+      5
+     ],
+     [
+      6,
+      0,
+      0,
+      4,
+      0,
+      9,
+      0,
+      2,
+      70
+     ]
+    ]
+   }
+  },
+  "rbcdataset": {
+   "n_cells": 1039,
+   "n_smears": 267,
+   "accuracy_pct": 96.2,
+   "accuracy_95ci_pct": [
+    94.6,
+    97.9
+   ],
+   "balanced_accuracy_pct": 95.2,
+   "macro_f1_pct": 94.3,
+   "per_class_recall_pct": {
+    "normal": 93.4,
+    "target_cell": 99.2,
+    "teardrop": 99.3,
+    "elliptocyte": 92.5,
+    "stomatocyte": 95.3,
+    "spherocyte": 99.1,
+    "hypochromic": 83.0,
+    "spiculated": 100.0
+   },
+   "confusion_matrix": {
+    "labels": [
+     "normal",
+     "target_cell",
+     "teardrop",
+     "elliptocyte",
+     "stomatocyte",
+     "spherocyte",
+     "hypochromic",
+     "spiculated"
+    ],
+    "matrix": [
+     [
+      184,
+      0,
+      0,
+      1,
+      1,
+      0,
+      11,
+      0
+     ],
+     [
+      0,
+      121,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      300,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      3,
+      2,
+      1,
+      149,
+      4,
+      0,
+      2,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      0,
+      41,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      105,
+      0,
+      0
+     ],
+     [
+      4,
+      1,
+      1,
+      1,
+      1,
+      0,
+      39,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      61
+     ]
+    ]
+   }
+  },
+  "mll23": {
+   "n_cells": 869,
+   "n_smears": 869,
+   "accuracy_pct": 99.2,
+   "accuracy_95ci_pct": [
+    98.6,
+    99.8
+   ],
+   "balanced_accuracy_pct": 99.2,
+   "macro_f1_pct": 99.1,
+   "per_class_recall_pct": {
+    "white_cell": 99.1,
+    "nucleated_rbc": 99.3
+   },
+   "confusion_matrix": {
+    "labels": [
+     "white_cell",
+     "nucleated_rbc"
+    ],
+    "matrix": [
+     [
+      562,
+      5
+     ],
+     [
+      2,
+      300
+     ]
+    ]
+   }
+  },
+  "combined": {
+   "n_cells": 4538,
+   "n_smears": 357,
+   "accuracy_pct": 88.7,
+   "accuracy_95ci_pct": [
+    86.8,
+    90.5
+   ],
+   "balanced_accuracy_pct": 86.2,
+   "macro_f1_pct": 85.8,
+   "per_class_recall_pct": {
+    "normal": 87.1,
+    "target_cell": 93.8,
+    "teardrop": 95.1,
+    "elliptocyte": 87.9,
+    "stomatocyte": 92.3,
+    "spherocyte": 90.7,
+    "hypochromic": 72.2,
+    "schistocyte": 70.4,
+    "spiculated": 86.2
+   },
+   "confusion_matrix": {
+    "labels": [
+     "normal",
+     "target_cell",
+     "teardrop",
+     "elliptocyte",
+     "stomatocyte",
+     "spherocyte",
+     "hypochromic",
+     "schistocyte",
+     "spiculated"
+    ],
+    "matrix": [
+     [
+      1040,
+      8,
+      0,
+      22,
+      26,
+      33,
+      54,
+      3,
+      8
+     ],
+     [
+      6,
+      498,
+      0,
+      2,
+      3,
+      2,
+      5,
+      15,
+      0
+     ],
+     [
+      1,
+      2,
+      328,
+      5,
+      0,
+      4,
+      1,
+      4,
+      0
+     ],
+     [
+      63,
+      3,
+      2,
+      696,
+      9,
+      9,
+      9,
+      0,
+      1
+     ],
+     [
+      13,
+      9,
+      0,
+      1,
+      362,
+      0,
+      7,
+      0,
+      0
+     ],
+     [
+      40,
+      4,
+      0,
+      19,
+      0,
+      751,
+      0,
+      11,
+      3
+     ],
+     [
+      19,
+      14,
+      1,
+      3,
+      5,
+      1,
+      122,
+      0,
+      4
+     ],
+     [
+      5,
+      7,
+      2,
+      8,
+      3,
+      9,
+      1,
+      95,
+      5
+     ],
+     [
+      6,
+      0,
+      0,
+      4,
+      0,
+      9,
+      0,
+      2,
+      131
+     ]
+    ]
+   }
+  },
+  "all_sources": {
+   "n_cells": 5407,
+   "n_smears": 1226,
+   "accuracy_pct": 90.3,
+   "accuracy_95ci_pct": [
+    88.6,
+    92.2
+   ],
+   "balanced_accuracy_pct": 88.6,
+   "macro_f1_pct": 88.2,
+   "per_class_recall_pct": {
+    "normal": 87.1,
+    "target_cell": 93.8,
+    "teardrop": 95.1,
+    "elliptocyte": 87.9,
+    "stomatocyte": 92.3,
+    "spherocyte": 90.7,
+    "hypochromic": 72.2,
+    "schistocyte": 70.4,
+    "spiculated": 86.2,
+    "white_cell": 99.1,
+    "nucleated_rbc": 99.3
+   },
+   "confusion_matrix": {
+    "labels": [
+     "normal",
+     "target_cell",
+     "teardrop",
+     "elliptocyte",
+     "stomatocyte",
+     "spherocyte",
+     "hypochromic",
+     "schistocyte",
+     "spiculated",
+     "white_cell",
+     "nucleated_rbc"
+    ],
+    "matrix": [
+     [
+      1040,
+      8,
+      0,
+      22,
+      26,
+      33,
+      54,
+      3,
+      8,
+      0,
+      0
+     ],
+     [
+      6,
+      498,
+      0,
+      2,
+      3,
+      2,
+      5,
+      15,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      2,
+      328,
+      5,
+      0,
+      4,
+      1,
+      4,
+      0,
+      0,
+      0
+     ],
+     [
+      63,
+      3,
+      2,
+      696,
+      9,
+      9,
+      9,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      13,
+      9,
+      0,
+      1,
+      362,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      40,
+      4,
+      0,
+      19,
+      0,
+      751,
+      0,
+      11,
+      3,
+      0,
+      0
+     ],
+     [
+      19,
+      14,
+      1,
+      3,
+      5,
+      1,
+      122,
+      0,
+      4,
+      0,
+      0
+     ],
+     [
+      5,
+      7,
+      2,
+      8,
+      3,
+      9,
+      1,
+      95,
+      5,
+      0,
+      0
+     ],
+     [
+      6,
+      0,
+      0,
+      4,
+      0,
+      9,
+      0,
+      2,
+      131,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      562,
+      5
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      300
+     ]
+    ]
+   }
+  }
+ },
+ "red_cells_called_white_or_nucleated_pct": 0.0,
+ "majority_baseline_accuracy_pct": 26.3,
+ "external_thalassemia_pbs": {
+  "dataset": "ThalassemiaPBS (Mendeley Data, doi:10.17632/gd9ysj73jd.1): 4 thalassemia patients x 20 smear photos, no cell labels",
+  "patients": {
+   "T1": {
+    "images": 20,
+    "red_cells": 791,
+    "white_cells": 4,
+    "nucleated_rbc": 4,
+    "nrbc_per_100_rbc": 0.51,
+    "shape_pct": {
+     "normal": 10.5,
+     "target_cell": 4.3,
+     "teardrop": 40.8,
+     "elliptocyte": 9.0,
+     "stomatocyte": 7.8,
+     "spherocyte": 17.7,
+     "hypochromic": 2.4,
+     "schistocyte": 5.6,
+     "spiculated": 1.9
+    },
+    "thalassemia_associated_pct": 56.5,
+    "abnormal_pct": 89.5
+   },
+   "T2": {
+    "images": 20,
+    "red_cells": 1301,
+    "white_cells": 7,
+    "nucleated_rbc": 3,
+    "nrbc_per_100_rbc": 0.23,
+    "shape_pct": {
+     "normal": 45.1,
+     "target_cell": 3.2,
+     "teardrop": 0.8,
+     "elliptocyte": 23.2,
+     "stomatocyte": 2.6,
+     "spherocyte": 1.3,
+     "hypochromic": 0.2,
+     "schistocyte": 0.2,
+     "spiculated": 23.4
+    },
+    "thalassemia_associated_pct": 27.4,
+    "abnormal_pct": 54.9
+   },
+   "T3": {
+    "images": 20,
+    "red_cells": 1427,
+    "white_cells": 5,
+    "nucleated_rbc": 7,
+    "nrbc_per_100_rbc": 0.49,
+    "shape_pct": {
+     "normal": 24.9,
+     "target_cell": 1.8,
+     "teardrop": 37.1,
+     "elliptocyte": 9.0,
+     "stomatocyte": 4.3,
+     "spherocyte": 12.7,
+     "hypochromic": 8.8,
+     "schistocyte": 0.1,
+     "spiculated": 1.2
+    },
+    "thalassemia_associated_pct": 56.7,
+    "abnormal_pct": 75.1
+   },
+   "T4": {
+    "images": 20,
+    "red_cells": 1118,
+    "white_cells": 2,
+    "nucleated_rbc": 0,
+    "nrbc_per_100_rbc": 0.0,
+    "shape_pct": {
+     "normal": 36.3,
+     "target_cell": 12.4,
+     "teardrop": 3.1,
+     "elliptocyte": 30.3,
+     "stomatocyte": 10.6,
+     "spherocyte": 2.6,
+     "hypochromic": 3.0,
+     "schistocyte": 0.3,
+     "spiculated": 1.3
+    },
+    "thalassemia_associated_pct": 48.8,
+    "abnormal_pct": 63.7
+   }
+  }
+ },
+ "cross_dataset": {
+  "train_chula_test_rbcdataset": {
+   "n_cells": 7108,
+   "n_smears": 1776,
+   "accuracy_pct": 88.8,
+   "accuracy_95ci_pct": [
+    88.0,
+    89.6
+   ],
+   "balanced_accuracy_pct": 87.6,
+   "macro_f1_pct": 87.2,
+   "per_class_recall_pct": {
+    "normal": 94.2,
+    "target_cell": 99.2,
+    "teardrop": 85.7,
+    "elliptocyte": 86.2,
+    "stomatocyte": 70.4,
+    "spherocyte": 90.2,
+    "hypochromic": 86.9,
+    "spiculated": 87.6
+   },
+   "confusion_matrix": {
+    "labels": [
+     "normal",
+     "target_cell",
+     "teardrop",
+     "elliptocyte",
+     "stomatocyte",
+     "spherocyte",
+     "hypochromic",
+     "spiculated"
+    ],
+    "matrix": [
+     [
+      1343,
+      5,
+      0,
+      3,
+      5,
+      0,
+      68,
+      2
+     ],
+     [
+      1,
+      844,
+      0,
+      1,
+      1,
+      0,
+      3,
+      1
+     ],
+     [
+      19,
+      2,
+      1779,
+      227,
+      2,
+      21,
+      7,
+      0
+     ],
+     [
+      48,
+      26,
+      36,
+      1065,
+      7,
+      13,
+      38,
+      1
+     ],
+     [
+      63,
+      26,
+      0,
+      20,
+      269,
+      0,
+      3,
+      0
+     ],
+     [
+      48,
+      1,
+      0,
+      6,
+      0,
+      507,
+      0,
+      0
+     ],
+     [
+      21,
+      7,
+      0,
+      0,
+      1,
+      0,
+      193,
+      0
+     ],
+     [
+      4,
+      0,
+      0,
+      2,
+      0,
+      2,
+      3,
+      310
+     ]
+    ]
+   }
+  },
+  "train_rbcdataset_test_chula": {
+   "n_cells": 19811,
+   "n_smears": 595,
+   "accuracy_pct": 61.3,
+   "accuracy_95ci_pct": [
+    59.0,
+    63.6
+   ],
+   "balanced_accuracy_pct": 57.2,
+   "macro_f1_pct": 54.8,
+   "per_class_recall_pct": {
+    "normal": 54.4,
+    "target_cell": 64.1,
+    "teardrop": 44.8,
+    "elliptocyte": 88.3,
+    "stomatocyte": 44.9,
+    "spherocyte": 64.4,
+    "hypochromic": 49.3,
+    "spiculated": 47.2
+   },
+   "confusion_matrix": {
+    "labels": [
+     "normal",
+     "target_cell",
+     "teardrop",
+     "elliptocyte",
+     "stomatocyte",
+     "spherocyte",
+     "hypochromic",
+     "spiculated"
+    ],
+    "matrix": [
+     [
+      3439,
+      53,
+      609,
+      1365,
+      170,
+      406,
+      138,
+      140
+     ],
+     [
+      14,
+      1750,
+      336,
+      303,
+      53,
+      24,
+      36,
+      215
+     ],
+     [
+      1,
+      3,
+      137,
+      145,
+      2,
+      1,
+      7,
+      10
+     ],
+     [
+      97,
+      9,
+      140,
+      2818,
+      16,
+      31,
+      8,
+      72
+     ],
+     [
+      744,
+      91,
+      118,
+      65,
+      896,
+      3,
+      74,
+      4
+     ],
+     [
+      93,
+      15,
+      222,
+      686,
+      28,
+      2222,
+      3,
+      180
+     ],
+     [
+      248,
+      37,
+      92,
+      103,
+      1,
+      7,
+      510,
+      37
+     ],
+     [
+      50,
+      13,
+      70,
+      193,
+      6,
+      63,
+      19,
+      370
+     ]
+    ]
+   }
+  }
+ },
+ "cross_dataset_note": "Cross-laboratory check with the shipped recipe (50 epochs, seed 42): trained on one dataset only, tested on every cell of the other. Accuracy drops sharply when the laboratory changes; see experiments.json for the 15-epoch two-seed means.",
+ "training_epochs": 50
+}

@@ -1,8 +1,9 @@
 import enum
+import json
 from datetime import datetime
 
 from sqlalchemy import (
-    Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text, Enum
+    Column, Integer, String, Float, Boolean, DateTime, ForeignKey, Text, Enum, LargeBinary
 )
 from sqlalchemy.orm import relationship
 
@@ -111,6 +112,16 @@ class Case(Base):
     assigned_doctor = relationship("User", foreign_keys=[assigned_doctor_id])
     prediction = relationship("Prediction", back_populates="case", uselist=False)
     decisions = relationship("DoctorDecision", back_populates="case")
+    screening_row = relationship("CbcScreening", uselist=False)
+
+    @property
+    def cbc_rdw(self):
+        return self.screening_row.rdw if self.screening_row else None
+
+    @property
+    def screening(self):
+        """HbE / alpha-thalassemia pattern screen (doctor-only); None when RDW was not supplied."""
+        return json.loads(self.screening_row.result) if self.screening_row else None
 
     @property
     def screening_result(self):
@@ -236,3 +247,26 @@ class ChatMessage(Base):
     role = Column(String, nullable=False)      # user | assistant
     content = Column(Text, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, index=True)
+
+
+class CbcScreening(Base):
+    """HbE / alpha-thalassemia pattern screen (Thai CBC model). A separate table so existing
+    databases pick it up through create_all without a migration."""
+    __tablename__ = "cbc_screenings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    case_id = Column(Integer, ForeignKey("cases.id"), unique=True, nullable=False)
+    rdw = Column(Float, nullable=False)
+    result = Column(Text, nullable=False)  # JSON from ml_service.screen
+    created_at = Column(DateTime, default=datetime.utcnow)
+
+
+class SmearAnalysis(Base):
+    """Red-cell morphology result for a blood-smear photo attached to a case (doctor-only)."""
+    __tablename__ = "smear_analyses"
+
+    id = Column(Integer, primary_key=True, index=True)
+    case_id = Column(Integer, ForeignKey("cases.id"), nullable=False, index=True)
+    summary = Column(Text, nullable=False)        # JSON from smear_service.analyze, minus the overlay image
+    overlay_jpeg = Column(LargeBinary, nullable=False)
+    created_at = Column(DateTime, default=datetime.utcnow)

@@ -29,12 +29,13 @@ Built as the **B.Tech Major Project** of the Department of Computer Science, **I
 **Patients**
 - Upload a lab-report photo — the values (Hb, MCV, MCH, age, HbA2, HbF, …) are **read on the server with local OCR** and pre-filled for you to check. Only the image is mandatory.
 - Quick **Normal / Abnormal** screening result. The detailed prediction is deliberately *not* shown to patients.
-- Weight, blood group and blood pressure can be recorded with each case.
+- Weight, blood group and blood pressure can be recorded with each case; RDW enables the HbE / α-thalassemia pattern screen.
+- A **blood-smear photo** can be attached: a red-cell CNN classifies cell shapes and draws Grad-CAM heatmaps (shown to the doctor only).
 - **Nearby thalassemia / hematology doctors** from GPS or a city / PIN code; book a **video or in-person consultation** from a list of free slots.
 - **Genny** — a health assistant restricted to medical questions, which always ends with “please consult a doctor”.
 
 **Doctors**
-- Case queue with the model's class scores, a *what drove the score* chart and lab values against reference ranges.
+- Case queue with the model's class scores, a *what drove the score* chart, lab values against reference ranges, the HbE / α pattern screen and the smear's red-cell morphology with Grad-CAM.
 - Accept, modify or refer; every decision is logged and feeds a personal agreement (trust) score.
 - Consultation requests with a live notification badge: confirm, reschedule or decline; Jitsi video links are created on confirmation.
 - Doctors set their own practice location so patients can find them.
@@ -54,7 +55,7 @@ Built as the **B.Tech Major Project** of the Department of Computer Science, **I
 |---|---|
 | Frontend | React 19, Vite, plain CSS (no chart library — custom accessible HTML/CSS charts) |
 | Backend | FastAPI, SQLAlchemy, SQLite (swap `DATABASE_URL` for Postgres), JWT |
-| ML | scikit-learn RandomForest (two variants), perturbation-based explanations |
+| ML | scikit-learn RandomForest (two variants) + SVM HbE/α screen; red-cell CNN (PyTorch → ONNX Runtime) with Grad-CAM; perturbation explanations |
 | OCR | RapidOCR (ONNX) — runs locally, nothing is sent to outside services |
 | Maps | OpenStreetMap (Overpass / Nominatim) — free, no API key |
 | Video | Jitsi Meet rooms with unguessable names |
@@ -68,8 +69,8 @@ frontend/          React SPA (src/pages, src/components); built into frontend/di
 backend/
   app/             FastAPI app: routers (auth, patient, doctor, admin, ml, clinix), models, OTP,
                    report_reader (OCR), nearby (maps), scheduling (slots + video links), healthbot, clinix
-  ml/              training helpers, model artifacts (.joblib) and metrics.json
-  tests/           end-to-end API tests (31)
+  ml/              training scripts (train_screening.py, image/), datasets (Thai CBC), model artifacts (.joblib, .onnx) and metrics
+  tests/           end-to-end API tests (34)
 registry_service/  stand-alone doctor-registry API used when DOCTOR_VERIFICATION=registry
 docs/screenshots/  images used in this README
 ```
@@ -104,6 +105,17 @@ Open **http://127.0.0.1:8000** (API docs at `/docs`).
 | `NMC_VERIFY_URL`, `NMC_VERIFY_KEY` | Point at a registry/verifier service (demo mode). |
 
 Never commit `.env` — it is git-ignored.
+
+## Machine-learning models
+
+| Model | Input | Result (honest reading) |
+|---|---|---|
+| Random Forest, full | age, Hb, MCV, MCH, HbA2, HbF | 99.5 % on the internal test set, but the labels were derived from HbA2/HbF/Hb rules, so this is agreement with those rules |
+| Random Forest, CBC-only | age, Hb, MCV, MCH | 63.8 % internally (baseline 62.2 %), 8.3 % on an external cohort — a weak hint, flagged as low reliability |
+| SVM, HbE / α pattern screen | Hb, MCV, MCH, RDW | 74.1 % four-class on an external cohort; for abnormal vs normal it is **no better than the MCV < 80 / MCH < 27 rule** |
+| Red-cell CNN + Grad-CAM (ONNX) | blood-smear photo | 88.7 % on held-out smears, but only 61–89 % on a laboratory it was not trained on; it classifies cell *shapes*, it does not diagnose thalassemia |
+
+All model outputs except the normal/abnormal flag are shown to verified doctors only. Training scripts, public-data download and the experiment results (a retraining study that reproduces the CNN and tests stain-robustness tricks and a pre-registered 30-vs-50-epoch confirmation) are described in [backend/ml/README.md](backend/ml/README.md).
 
 ## Tests
 
